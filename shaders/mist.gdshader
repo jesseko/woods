@@ -68,6 +68,7 @@ void fragment() {
 		float lo = exp(-h / low_height);
 		float hi = exp(-h / high_height);
 		float thick = mist_thickness * (hi * 0.7 + lo * low_thick) * w;
+		if (p.y < -0.7) { thick *= 0.12; }   // the air in the well is clear
 		if (focus > 0.0) { thick *= mix(0.22, 1.5, smoothstep(focus * 0.85, focus * 1.7, start + u * span)); }
 		vec3 glow = light_at(p.xz) * lo * low_light + glow_at(p.xz) * hi * high_light + far_colour * hi * far_mist;
 		float t = exp(-thick * dt);

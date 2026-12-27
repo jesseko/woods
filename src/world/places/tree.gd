@@ -39,6 +39,7 @@ func build() -> void:
 	water.render_priority = -105
 	water.set_shader_parameter("deep", Color(0.13, 0.14, 0.17))
 	water.set_shader_parameter("lit_water", 0.6)
+	water.set_shader_parameter("hole", Vector3(center.x + WELL.x, center.y + WELL.y, WELL_R + 0.6))
 	var kw := Kit.new()
 	kw.disc(Vector3.ZERO, 20.5, 0.01, Color.WHITE, 64)
 	var pool := kw.node(water)

@@ -24,7 +24,7 @@ void vertex() {
 	vec3 lit = light_at(o.xz) * exp(-h / reach) * 0.8 + glow_at(o.xz) * 0.45;
 	float deep = UV2.y;
 	vec3 c = COLOR.rgb * colour * mix(vec3(1.0), INSTANCE_CUSTOM.rgb, step(0.001, INSTANCE_CUSTOM.a));
-	col = c * (ambient_light * mix(0.35, 1.2, deep) + lit * mix(0.18, 1.15, deep * deep) + glow * deep * deep * (0.6 + 0.4 * sin(world_clock * 0.5 + root.x)));
+	col = c * (ambient_light * mix(0.35, 1.2, deep) + lit * mix(0.06, 0.85, deep * deep) + glow * deep * deep * (0.6 + 0.4 * sin(world_clock * 0.5 + root.x)));
 	keep = 1.0;
 	if (melt_near) {
 		vec3 eye = (INV_VIEW_MATRIX * vec4(0.0, 0.0, 0.0, 1.0)).xyz;

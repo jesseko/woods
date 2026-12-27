@@ -76,7 +76,7 @@ func build() -> void:
 		twin.material_override = under
 		add_child(twin)
 	for j in 5:
-		world.forest.plant("blossom2", mid + Vector3(rng.randf_range(-1.4, 1.4), -3.4 + j * 0.6, rng.randf_range(-1.4, 1.4)), 0.55 + 0.07 * j, Color(3.0, 2.0, 2.9))
+		world.forest.plant("blossom2", mid + Vector3(rng.randf_range(-1.4, 1.4), -3.4 + j * 0.6, rng.randf_range(-1.4, 1.4)), 0.55 + 0.07 * j, Color(1.15, 0.85, 1.15))
 	world.forest.plant("roots", Vector3(center.x, 1.9, center.y), 0.62)
 	sparks.bulb(mid, VIOLET, 0.30, 9.0, LightField.BREATHE, 0.0)
 	sparks.cloud(Sparks.CLOUD, mid, LILAC, 1.4, 2.8, 2.8, 1)
@@ -94,7 +94,7 @@ func build() -> void:
 			if q.length() > _shore(q.angle()) - 1.0:
 				continue
 			var s := rng.randf_range(0.16, 0.42)
-			pads.disc(Vector3(center.x + q.x, -0.235 + rng.randf() * 0.02, center.y + q.y), s, 0.015, hue * rng.randf_range(1.2, 3.0), 9)
+			pads.disc(Vector3(center.x + q.x, -0.235 + rng.randf() * 0.02, center.y + q.y), s, 0.015, hue * rng.randf_range(0.7, 1.7), 9)
 			if rng.randf() < 0.05:
 				k.flower(Vector3(center.x + q.x, -0.2, center.y + q.y), Vector3.UP, 0.24, 7, LILAC, 1.5, 0.7)
 	# the bank: blossom trees, glowing flowers, stones, ferns

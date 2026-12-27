@@ -49,6 +49,11 @@ func _unhandled_input(event: InputEvent) -> void:
 		var k: int = event.keycode - KEY_0
 		if k >= 0 and k <= 9:
 			go_to(world.places.keys()[(k + 9) % 10])
+		elif event.keycode == KEY_G:
+			_scale = {1.0: 0.75, 0.75: 0.5, 0.5: 1.0}[_scale]
+			get_viewport().scaling_3d_mode = Viewport.SCALING_3D_MODE_FSR
+			get_viewport().scaling_3d_scale = _scale
+			hud.say("Picture detail: %d%%   (%d frames a second)" % [_scale * 100, Engine.get_frames_per_second()])
 		elif event.keycode == KEY_ESCAPE:
 			get_tree().quit()
 
@@ -74,7 +79,7 @@ func dive() -> void:
 		hero.yaw = atan2(world.under.RIVER.x, world.under.RIVER.y)
 		hero._knots.clear()
 		rig.turn = hero.yaw + PI
-		rig.tilt = -0.62
+		rig.tilt = -0.80
 		rig.distance = 7.5
 		rig._at = hero.global_position
 	world.show_land(not hero.under)
@@ -84,6 +89,7 @@ func dive() -> void:
 	_diving = false
 
 var _diving := false
+var _scale := 1.0
 
 
 ## Set down at the edge of a place, facing in.

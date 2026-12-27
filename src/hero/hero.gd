@@ -20,7 +20,7 @@ var steer := Vector2.ZERO   ## set by the camera rig: where the keys point, in w
 var wants_run := false
 signal dived
 var under := false          ## swimming beneath the lake
-var _deep := 5.0
+var _deep := 6.0
 var auto := false           ## a film or a test is driving
 
 var _clip := IDLE

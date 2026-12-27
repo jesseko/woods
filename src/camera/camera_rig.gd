@@ -124,8 +124,8 @@ func _float(dt: float) -> void:
 		if absf(away) < 2.7:
 			turn += away * (1.0 - exp(-dt * 0.7))
 	_at = _at.lerp(hero.global_position + Vector3(0, 0.9, 0), 1.0 - exp(-dt * 3.0))
-	distance = lerpf(distance, 7.5 * zoom, k)
-	tilt = lerpf(tilt, -0.62 + look_up * 0.6, k)
+	distance = lerpf(distance, 8.5 * zoom, k)
+	tilt = lerpf(tilt, -0.80 + look_up * 0.6, k)
 	lens = lerpf(lens, 66.0, k)
 	var out := Vector3(sin(turn) * cos(tilt), sin(tilt), cos(turn) * cos(tilt))
 	camera.global_position = _at + out * distance

@@ -42,7 +42,7 @@ func build() -> void:
 		forest_sapling(p, q.z)
 	for o in open:
 		var p := center + o
-		lights.lamp(p, 10.0, ICE, 4.2, LightField.BREATHE, 1.6, 15.0)
+		lights.lamp(p, 10.0, ICE, 3.3, LightField.BREATHE, 1.0, 15.0)
 	# couples and those who watch
 	for o in open:
 		for k in 5:

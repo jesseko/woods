@@ -34,7 +34,7 @@ func setup(w: World, rig: CameraRig) -> void:
 	_help.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_LEFT, Control.PRESET_MODE_MINSIZE, 28)
 	_help.grow_vertical = Control.GROW_DIRECTION_BEGIN
 	_help.add_theme_font_size_override("font_size", 15)
-	_help.text = "Arrows or WASD  walk      Shift  run      Space  hop      E  hold up your light, and people come with theirs\nX  sit      F  dance      C  change camera      drag  look round      wheel  nearer or further\n1 to 0  jump to a place      F12  dials      H  hide this"
+	_help.text = "Arrows or WASD  walk      Shift  run      Space  hop      E  hold up your light, and people come with theirs\nX  sit      F  dance      C  change camera      drag  look round      wheel  nearer or further\n1 to 0  jump to a place      F12  dials      G  picture detail, if it runs slowly      H  hide this"
 	rig.changed.connect(func(name: String): say("Camera: " + name))
 
 

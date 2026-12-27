@@ -100,7 +100,7 @@ func _make_materials() -> void:
 	materials.trunk.set_shader_parameter("reach", 7.0)
 	materials.blossom.set_shader_parameter("glow", 0.12)
 	materials.blossom.set_shader_parameter("tall", false)
-	materials.blossom.set_shader_parameter("plump", 1.55)
+	materials.blossom.set_shader_parameter("plump", 1.1)
 	materials.shadow = People.shadow_material()
 	look.shadows.append(materials.shadow)
 

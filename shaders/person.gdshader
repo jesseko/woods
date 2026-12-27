@@ -138,8 +138,9 @@ void fragment() {
 	wrap *= wrap;
 	float edge = pow(1.0 - clamp(dot(n, to_eye), 0.0, 1.0), 2.5);
 	float low = mix(1.0, 0.72, smoothstep(0.0, 1.7, v_high));      // light lies on the ground, so feet catch more
-	vec3 lit = v_light * low;
+	vec3 lit = v_light * low * (under_top < 0.0 ? 0.16 : 1.0);
 	vec3 col = c * (ambient_light * (0.55 + 0.45 * n.y) + lit * wrap * (1.0 - shade * (1.0 - 0.75 * smoothstep(0.1, 0.6, lum(c)))) * 2.0);
+	col += c * lit * 0.55 * smoothstep(0.25, 0.7, lum(c));   // white robes glow in white light
 	col += lit * edge * wrap * rim * (0.10 + 0.5 * c);
 	// a candle or small light in the hands
 	float hands = v_data.g * exp(-abs(v_high - 1.18) * 3.2) * (0.35 + 0.65 * clamp(dot(n, normalize(vec3(0.0, 0.2, 0.0) + to_eye * 0.2)) + 0.5, 0.0, 1.0));

@@ -231,11 +231,45 @@ func _process(dt: float) -> void:
 			_play_tag(i, dt * 3.0)
 			_steer(i)
 		i += 3
+	if hero_calls:
+		_call_in(dt)
 	_glide(dt)
 	_carry_lights(dt)
 	for o in _multi.size():
 		_multi[o].buffer = _buf[o]
 	_shadow.buffer = _shadow_buf
+
+
+## While the player holds a light up, people close by turn and come along, a few at a time.
+func _call_in(dt: float) -> void:
+	_call_rest -= dt
+	if _call_rest > 0.0:
+		return
+	_call_rest = 0.3
+	var following := 0
+	var best := -1
+	var near := 11.0
+	for i in WALKERS:
+		if state[i] == FOLLOW:
+			following += 1
+		elif state[i] < GATHER:
+			var d := Vector2(px[i] - hero_pos.x, pz[i] - hero_pos.z).length()
+			if d < near:
+				near = d
+				best = i
+	if best >= 0 and following < tuning.follow_you:
+		_follow(best)
+
+
+func _follow(i: int) -> void:
+	if spot_of[i]:
+		spot_of[i].taken = false
+		spot_of[i] = null
+	state[i] = FOLLOW
+	timer[i] = 28.0
+	side[i] = _rng.randf_range(-1.0, 1.0)
+
+var _call_rest := 0.0
 
 
 func _sort_into_cells() -> void:
@@ -665,7 +699,7 @@ func _send_light(l: Dictionary, from: Vector3) -> void:
 	l.wait = 0.8
 	var reach := tuning.pass_light_reach
 	var to := -9
-	var to_hero := from.distance_to(hero_pos) < reach * 1.3
+	var to_hero := from.distance_to(hero_pos) < reach * 2.2
 	if l.owner < 0 and hero_calls:
 		return  # you keep what you call in
 	if hero_calls and to_hero and l.owner >= 0:
@@ -675,12 +709,7 @@ func _send_light(l: Dictionary, from: Vector3) -> void:
 		for k in WALKERS:
 			if state[k] == FOLLOW: following += 1
 		if following < tuning.follow_you and state[i] < GATHER:
-			if spot_of[i]:
-				spot_of[i].taken = false
-				spot_of[i] = null
-			state[i] = FOLLOW
-			timer[i] = 26.0
-			side[i] = _rng.randf_range(-1.0, 1.0)
+			_follow(i)
 	else:
 		for k in 26:
 			var j := _rng.randi() % n

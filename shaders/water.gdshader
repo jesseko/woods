@@ -7,9 +7,11 @@ uniform sampler2D depth_texture : hint_depth_texture, filter_nearest, repeat_dis
 uniform vec3 deep : source_color = vec3(0.02, 0.05, 0.08);
 uniform float mirror = 0.85;
 uniform float lit_water = 0.22;
+uniform vec3 hole = vec3(0.0);
 varying vec3 w;
 void vertex() { w = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz; }
 void fragment() {
+	if (distance(w.xz, hole.xy) < hole.z) { discard; }
 	vec2 q = w.xz;
 	float t = world_clock;
 	vec2 slope = vec2(textureLod(noise_map, q * 0.06 + vec2(t * 0.010, 0.0), 0.0).r - textureLod(noise_map, q * 0.06 + vec2(0.012, t * 0.008), 0.0).r,

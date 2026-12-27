@@ -36,12 +36,12 @@ func build() -> void:
 	for k in 9:
 		var s := (k - 4.0) * 5.6
 		var side := Vector2(-RIVER.y, RIVER.x) * 1.5 * sin(s * 0.22)
-		lights.lamp(center + RIVER * s + side, 6.5, PEARL, 3.4 - 0.25 * absf(k - 4.0), LightField.BREATHE, 1.0, 9.0)
+		lights.lamp(center + RIVER * s + side, 6.5, PEARL, 5.0 - 0.4 * absf(k - 4.0), LightField.BREATHE, 0.8, 6.5)
 	lights.lamp(center, 27.0, Color(0.45, 0.62, 0.68), 0.16, LightField.EVEN, 0.25, 30.0)
 	sparks.cloud(Sparks.SWIMMERS, Vector3(center.x, TOP - 16.0, center.y), Color(0.7, 0.85, 0.85), 0.35, 22.0, 15.0, 2)
 	sparks.cloud(Sparks.CLOUD, Vector3(center.x, TOP - 3.0, center.y), PEARL, 0.7, 14.0, 3.0, 2)
 	var material := People.material(true)
-	material.set_shader_parameter("shade", 0.8)
+	material.set_shader_parameter("shade", 0.9)
 	for o in 2:
 		var rows := PackedFloat32Array()
 		for k in SWIMMERS / 2:
