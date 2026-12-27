@@ -70,7 +70,9 @@ void fragment() {
 		float thick = mist_thickness * (hi * 0.7 + lo * low_thick) * w;
 		if (p.y < -0.7) { thick *= 0.12; }   // the air in the well is clear
 		if (focus > 0.0) { thick *= mix(0.22, 1.5, smoothstep(focus * 0.85, focus * 1.7, start + u * span)); }
-		vec3 glow = light_at(p.xz) * lo * low_light + glow_at(p.xz) * hi * high_light + far_colour * hi * far_mist;
+		vec3 near_light = light_at(p.xz);
+		near_light /= 1.0 + 0.4 * lum(near_light);
+		vec3 glow = near_light * lo * low_light + glow_at(p.xz) * hi * high_light + far_colour * hi * far_mist;
 		float t = exp(-thick * dt);
 		sum += clear * glow * (1.0 - t);
 		clear *= t;

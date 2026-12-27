@@ -6,3 +6,4 @@
 *.aab
 export_credentials.cfg
 __pycache__/
+override.cfg

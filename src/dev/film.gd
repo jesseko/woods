@@ -4,14 +4,15 @@ extends Node
 ##   godot --path . --write-movie out.avi --fixed-fps 30 -- --film=hub,market
 ##   ... -- --film=hub --grab=/tmp/hub.png,2.5      saves a picture that many seconds into the first scene, then stops
 
-## place, seconds, camera, start (from the place's middle), points to walk to, run, hold the light up from-to, first zoom, last zoom
+## place, seconds, camera, start (from the place's middle), points to walk to, run, hold the light up from-to,
+## first zoom, last zoom, and a tilt if the scene wants its own
 const SCENES := {
 	"crossing": ["crossing", 9.0, 0, Vector2(15, 13), [Vector2(8, 9), Vector2(2, 5), Vector2(-7, 1)], false, Vector2(3.5, 7.5), 1.2, 0.95],
 	"hub": ["hub", 9.0, 0, Vector2(21, 9), [Vector2(13, 9), Vector2(7, 13), Vector2(-2, 15)], false, Vector2.ZERO, 1.55, 1.05],
 	"hub_low": ["hub", 7.0, 2, Vector2(21, 14), [Vector2(12, 9), Vector2(10.5, 3)], false, Vector2.ZERO, 1.0, 1.0],
 	"market": ["market", 9.0, 0, Vector2(9, 12), [Vector2(7, 5), Vector2(0, 3.5), Vector2(-9, 3)], false, Vector2.ZERO, 0.95, 0.75],
 	"market_low": ["market", 8.0, 2, Vector2(8, 21), [Vector2(8, 11), Vector2(3.5, 5)], false, Vector2.ZERO, 1.0, 1.0],
-	"lotus": ["lotus", 9.0, 0, Vector2(4, 11), [Vector2(1.6, 5), Vector2(-1, -2), Vector2(-3, -9)], false, Vector2.ZERO, 1.25, 1.0],
+	"lotus": ["lotus", 9.0, 0, Vector2(6, 13), [Vector2(3, 7), Vector2(0.5, 1), Vector2(-2, -6)], false, Vector2.ZERO, 1.35, 1.12, 22.0],
 	"lotus_low": ["lotus", 7.0, 2, Vector2(5, 19), [Vector2(1, 8), Vector2(0, 2)], false, Vector2(4.0, 7.0), 1.1, 1.0],
 	"blossom": ["blossom", 9.0, 0, Vector2(-16, 11), [Vector2(-4, 1), Vector2(-3, -6)], false, Vector2.ZERO, 1.25, 1.0],
 	"blossom_low": ["blossom", 8.0, 2, Vector2(-28, 20), [Vector2(-10, 7), Vector2(3, -2)], true, Vector2.ZERO, 1.2, 1.0],
@@ -19,7 +20,7 @@ const SCENES := {
 	"pond": ["pond", 9.0, 0, Vector2(23, 13), [Vector2(18, 13), Vector2(14, 18), Vector2(6, 22)], false, Vector2.ZERO, 1.2, 0.95],
 	"pond_low": ["pond", 7.0, 2, Vector2(29, 12), [Vector2(21, 9)], false, Vector2.ZERO, 1.2, 1.0],
 	"tree": ["tree", 9.0, 0, Vector2(6, 25), [Vector2(5, 17), Vector2(3, 10), Vector2(-3, 9.5)], false, Vector2(5.5, 8.6), 1.35, 1.05],
-	"tree_low": ["tree", 7.0, 2, Vector2(2, 27), [Vector2(1, 14), Vector2(1, 9)], false, Vector2.ZERO, 1.7, 1.4],
+	"tree_low": ["tree", 8.0, 2, Vector2(2, 27), [Vector2(1, 14), Vector2(1, 9)], false, Vector2(5.0, 8.0), 1.7, 1.4],
 	"well": ["tree", 7.0, 0, Vector2(26, 24), [Vector2(23, 20), Vector2(22, 19.5)], false, Vector2.ZERO, 0.75, 0.55],
 	"moon": ["moon", 9.0, 0, Vector2(16, 6), [Vector2(9, 5), Vector2(3, 6), Vector2(-4, 6)], false, Vector2.ZERO, 1.15, 0.9],
 	"moon_low": ["moon", 7.0, 2, Vector2(22, -11), [Vector2(4, -1)], false, Vector2.ZERO, 1.2, 1.0],
@@ -27,7 +28,7 @@ const SCENES := {
 	"ball_low": ["ball", 8.0, 2, Vector2(12, -14), [Vector2(9, -5), Vector2(1, 3)], false, Vector2.ZERO, 1.0, 1.0],
 }
 const DIVE := "under"
-const ORDER := "crossing,hub,market,market_low,lotus,blossom_low,bloom,moon,ball_low,ball,pond,tree,well"
+const ORDER := "crossing,hub,market,market_low,lotus,blossom_low,bloom,moon,ball_low,ball,pond,tree_low,well,under"
 
 var main: Node
 
@@ -46,6 +47,7 @@ static func option(name: String) -> String:
 func run(m: Node) -> void:
 	main = m
 	main.hud.visible = option("words") != ""
+	main.hud._help_show = 0.0
 	var list := option("film")
 	if list == "all":
 		list = ORDER
@@ -84,6 +86,7 @@ func run(m: Node) -> void:
 			rig.turn = deg_to_rad(rig.tuning.above_turn)
 		var high: bool = s[2] < 2
 		rig.distance = (rig.tuning.above_distance if high else rig.tuning.behind_distance) * s[7]
+		rig.tuning.above_tilt = s[9] if s.size() > 9 else 31.0
 		rig.tilt = deg_to_rad(rig.tuning.above_tilt) if high else 0.22
 		rig.lens = rig.tuning.above_lens if high else rig.tuning.behind_lens
 		main.world.settle(place.center + s[3], 1.0)

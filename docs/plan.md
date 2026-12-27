@@ -42,7 +42,7 @@ up your light, others bring theirs and walk with you. Children play tag with a l
 
 - **One picture of light, seen from above.** Normally each lamp costs drawing time and you can afford a few dozen. Here every
   lamp is a soft spot painted into one map of the whole forest, sixty times a second. The ground, the people, the trees and
-  the mist all look their light up in that map. So there are over five hundred lamps, they can flicker, move and follow the
+  the mist all look their light up in that map. So there are about five hundred lamps, they can flicker, move and follow the
   beat, and one more costs next to nothing.
 - **Mist** is added by walking along each line of sight and adding up the light hanging in the air. Colour spreads by itself.
 - **People** are six outfits. Their 21 movements are stored in a small texture and played by the graphics card, so the

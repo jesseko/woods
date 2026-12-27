@@ -16,7 +16,7 @@ void vertex() {
 	o.xz += vec2(sin(world_clock * 0.7 + root.x + o.y * 0.4), cos(world_clock * 0.6 + root.z)) * 0.035 * clamp((o.y - root.y) * 0.25, 0.0, 1.5);
 	vec3 view = (VIEW_MATRIX * vec4(o, 1.0)).xyz;
 	float px = -view.z / (abs(PROJECTION_MATRIX[1][1]) * VIEWPORT_SIZE.y * 0.5);
-	float real = clamp(UV2.x * plump * length(MODEL_MATRIX[0].xyz), px * 0.85 * plump, max(px * 7.0, 0.02));
+	float real = clamp(UV2.x * plump * length(MODEL_MATRIX[0].xyz), px * 0.85 * plump, max(px * 4.5, 0.02));
 	view.xy += UV * real;
 	VERTEX = view;
 	POSITION = PROJECTION_MATRIX * vec4(view, 1.0);
@@ -30,7 +30,7 @@ void vertex() {
 		vec3 eye = (INV_VIEW_MATRIX * vec4(0.0, 0.0, 0.0, 1.0)).xyz;
 		vec3 to = hero.xyz + vec3(0.0, 1.0, 0.0) - eye;
 		float t = clamp(dot(o - eye, to) / dot(to, to), 0.0, 1.0);
-		keep = mix(0.05, 1.0, max(smoothstep(2.0, 7.0, distance(o, eye + to * t)), smoothstep(0.92, 1.0, t)));
+		keep = max(smoothstep(1.6, 3.4, distance(o, eye + to * t)), smoothstep(0.92, 1.0, t));
 		if (tall) { keep *= smoothstep(open_view.x, open_view.y, length(view)); }
 		if (keep < 0.01 || hash1(float(VERTEX_ID / 4)) > keep) { POSITION = vec4(0.0, 0.0, -10.0, 1.0); }
 	}

@@ -13,7 +13,7 @@ func _init() -> void:
 	radius = 27.0
 	air = Color(0.10, 0.22, 0.28)
 	air_amount = 0.30
-	ambient = Color(0.10, 0.135, 0.17)
+	ambient = Color(0.13, 0.17, 0.21)
 
 
 func lay() -> void:
@@ -42,7 +42,7 @@ func build() -> void:
 		forest_sapling(p, q.z)
 	for o in open:
 		var p := center + o
-		lights.lamp(p, 10.0, ICE, 3.3, LightField.BREATHE, 1.0, 15.0)
+		lights.lamp(p, 10.0, ICE, 2.4, LightField.BREATHE, 0.8, 15.0)
 	# couples and those who watch
 	for o in open:
 		for k in 5:
