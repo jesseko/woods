@@ -27,8 +27,12 @@ void fragment() {
 		float px = fwidth(cut);
 		cut = smoothstep(0.05 - px, 0.05 + px, cut) * (1.0 - edge) * smoothstep(0.02, 0.05, q.x) * smoothstep(0.04, 0.1, q.y);
 		float heart = exp(-dot(q - vec2(0.0, 0.42), q - vec2(0.0, 0.42)) * 3.0);
-		col = COLOR.rgb * (ambient_light + lit) + glow_colour * glow * cut * (0.18 + 1.5 * heart);
-		col += glow_colour * glow * 0.05 * heart;
+		// from inside, the petal is a lit screen; from outside, black iron with thin light in the cuts
+		bool inside = FRONT_FACING;
+		vec3 line_light = glow_colour * glow * cut * (inside ? 0.45 + 1.9 * heart : 0.05 + 0.75 * heart * heart);
+		vec3 wash = glow_colour * glow * (inside ? 0.10 + 0.55 * heart : 0.004);
+		col = COLOR.rgb * (ambient_light + lit) + line_light + wash;
+		col += glow_colour * edge * (inside ? 0.30 : 0.10);
 	} else {
 		float fold = 0.75 + 0.25 * sin(q.x * 17.0 + q.y * 3.0);
 		float ribs = smoothstep(0.02, 0.0, abs(fract(q.x * 2.5) - 0.5) - 0.47);

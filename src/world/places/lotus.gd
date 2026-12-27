@@ -19,7 +19,7 @@ func _init() -> void:
 
 func lay() -> void:
 	land.wear_disc(center, 30.0, 0.9)
-	var stone := {"pattern": 3, "tint": Color(0.80, 0.81, 0.83), "cell": 1.15, "gloss": 0.6}
+	var stone := {"pattern": 3, "tint": Color(0.86, 0.87, 0.89), "cell": 1.9, "gloss": 0.6, "seam": 0.5}
 	for s in stages:
 		var p := center + Vector2(s.x, s.y)
 		for step in 4:
@@ -49,20 +49,21 @@ func build() -> void:
 		for ring in 3:
 			var count: int = [6, 7, 8][ring]
 			for j in count:
-				_petal(kit("petal"), p + Vector3(0, neck, 0), TAU * (j + ring * 0.5) / count, [5.6, 6.8, 8.0][ring] * big, [0.62, 1.02, 1.36][ring], metal)
+				_petal(kit("petal"), p + Vector3(0, neck, 0), TAU * (j + ring * 0.5) / count, [5.2, 7.2, 9.2][ring] * big, [0.60, 1.05, 1.46][ring], metal)
 		var xz := Vector2(p.x, p.z)
 		sparks.bulb(p + Vector3(0, neck + 1.5, 0), ICE, 1.0, 4.5 * big, LightField.BREATHE, 0.0)
-		sparks.cloud(Sparks.EMBERS, p + Vector3(0, neck, 0), ICE, 0.5, 3.0, 14.0, 1)
+		sparks.cloud(Sparks.EMBERS, p + Vector3(0, neck + 1.0, 0), ICE, 0.8, 3.2, 16.0, 1)
+		sparks.bulb(p + Vector3(0, neck + 4.5, 0), ICE, 0.5, 7.0 * big, LightField.BREATHE, 0.0)
 		lights.lamp(xz, s.z * 1.5, MOON, 1.5, LightField.BREATHE, 0.55, 18.0)
 		lights.lamp(xz, 7.0, ICE, 0.3, LightField.BREATHE, 1.3, 17.0)
 		for j in 4:  # pools of light on the stage
 			var a := TAU * j / 4.0 + s.x
 			lights.lamp(xz + Vector2(cos(a), sin(a)) * s.z * 0.62, 3.6, MOON, 2.4, LightField.BREATHE)
-		for j in 330:  # petals on the floor
+		for j in 620:  # petals on the floor
 			var a := rng.randf() * TAU
 			var r := s.z * 1.15 * sqrt(rng.randf())
 			var q := xz + Vector2(cos(a), sin(a)) * r
-			k.scrap(land.on(q, 0.03), rng.randf_range(0.05, 0.10), Color(0.42, 0.10, 0.13) * rng.randf_range(0.6, 1.3), rng.randf() * TAU)
+			k.scrap(land.on(q, 0.03), rng.randf_range(0.07, 0.14), Color(0.46, 0.07, 0.10) * rng.randf_range(0.6, 1.3), rng.randf() * TAU)
 		for j in 13:
 			var a := TAU * j / 13.0 + rng.randf_range(-0.2, 0.2)
 			var r := s.z * rng.randf_range(0.42, 0.86)

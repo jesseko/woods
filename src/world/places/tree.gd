@@ -12,10 +12,10 @@ func _init() -> void:
 	title = "The Great Tree"
 	center = Vector2(-8, 104)
 	radius = 34.0
-	air = Color(0.13, 0.135, 0.15)
-	air_amount = 0.34
-	ambient = Color(0.115, 0.12, 0.135)
-	saturation = 0.55
+	air = Color(0.22, 0.23, 0.26)
+	air_amount = 0.6
+	ambient = Color(0.17, 0.18, 0.20)
+	saturation = 0.7
 
 
 func lay() -> void:
@@ -46,9 +46,9 @@ func build() -> void:
 	add_child(pool)
 	world.forest.plant("great", Vector3(center.x, 0.1, center.y), 1.0)
 	var k := kit()
-	for q: Vector4 in [Vector4(-5, -4, 9, 4.2), Vector4(6, -3, 8, 3.8), Vector4(1, 7, 8, 1.6)]:
-		lights.lamp(center + Vector2(q.x, q.y), q.z, PEARL, q.w, LightField.BREATHE, 1.5, 15.0)
-	lights.lamp(center, 24.0, COOL, 0.7, LightField.STEADY, 0.7, 26.0)
+	for q: Vector4 in [Vector4(-5, -5, 11, 4.6), Vector4(6, -4, 10, 4.0), Vector4(1, 8, 9, 1.6)]:
+		lights.lamp(center + Vector2(q.x, q.y), q.z, PEARL, q.w, LightField.BREATHE, 1.5, 17.0)
+	lights.lamp(center, 27.0, COOL, 0.42, LightField.EVEN, 0.45, 30.0)
 	sparks.bulb(at(-4.5, -4.0, 2.0), PEARL, 0.9, 7.5, LightField.BREATHE, 0.0)
 	sparks.bulb(at(5.5, -3.5, 2.0), PEARL, 0.8, 6.5, LightField.BREATHE, 0.0)
 	sparks.cloud(Sparks.CLOUD, at(-5, -4, 5), PEARL, 1.6, 9.0, 4.0, 2)
@@ -106,7 +106,7 @@ func _well(k: Kit) -> void:
 	sparks.bulb(Vector3(c.x, y - 13.0, c.y), COOL, 0.7, 7.0, LightField.BREATHE, 0.0)
 	for j in 16:
 		var a := TAU * j / 16.0 + 0.1
-		lights.lamp(c + Vector2(cos(a), sin(a)) * (WELL_R + 0.1), 3.6, PEARL, 0.75, LightField.BREATHE, 0.12, 6.0)
+		lights.lamp(c + Vector2(cos(a), sin(a)) * (WELL_R + 0.1), 3.8, PEARL, 1.7, LightField.BREATHE, 0.2, 6.0)
 	for ring in 3:
 		var n := 26 + ring * 5
 		for j in n:

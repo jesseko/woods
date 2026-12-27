@@ -36,12 +36,13 @@ func build() -> void:
 		node.position = at(f.x, f.y, 0.10)
 		add_child(node)
 		var xz := center + Vector2(f.x, f.y)
-		lights.lamp(xz, f.z * 2.3, CYAN, 1.5, LightField.BREATHE, 0.75, f.z * 2.0)
-		lights.lamp(xz, 3.0, Color(0.8, 0.95, 1.0), 3.0, LightField.BEAT, 0.5, 6.0)
+		lights.lamp(xz, f.z * 2.5, CYAN, 1.3, LightField.BREATHE, 0.45, f.z * 2.0)
+		lights.lamp(xz, f.z * 0.95, Color(0.1, 0.12, 0.16), -0.5, LightField.STEADY)
+		lights.lamp(xz, 3.0, Color(0.8, 0.95, 1.0), 1.2, LightField.BEAT, 0.5, 6.0)
 		lights.lamp(xz + Vector2(f.z * 0.5, f.z * 0.55), f.z * 0.8, ROSE, 0.8, LightField.BREATHE, 0.35, f.z)
 	var k := kit()
 	# cloud trees: thin poles under stacked stippled discs
-	for j in 34:
+	for j in 44:
 		var a := rng.randf() * TAU
 		var r := 31.0 * sqrt(rng.randf())
 		var p := Vector2(cos(a), sin(a)) * r
@@ -83,10 +84,10 @@ func build() -> void:
 				for i in rng.randi_range(1, 3):
 					var s := q + Vector2(cos(a + PI * 0.5), sin(a + PI * 0.5)) * (i - 1.0) * 0.62 + Vector2(cos(a), sin(a)) * rng.randf_range(-0.3, 0.3)
 					folk.add(at(s.x, s.y, 0.05), facing(s, Vector2(f.x, f.y)) + rng.randf_range(-0.5, 0.5), pick(["sit", "sit", "sit_talk", "lie", "sit"]), pick([1, 5, 1, 4]), pick([People.NIGHT, People.STONE, People.INDIGO, People.TEAL, People.ROSE]))
-	for j in 60:
+	for j in 190:
 		var a := rng.randf() * TAU
 		var f: Vector3 = pick(flowers)
-		var q := Vector2(f.x, f.y) + Vector2(cos(a), sin(a)) * (f.z + rng.randf_range(0.4, 1.3))
+		var q := Vector2(f.x, f.y) + Vector2(cos(a), sin(a)) * (f.z + rng.randf_range(0.4, 2.0))
 		if not land.is_solid(center.x + q.x, center.y + q.y):
 			folk.add(at(q.x, q.y), facing(q, Vector2(f.x, f.y)), pick(["idle", "listen", "raise", "talk"]), pick([1, 5, 0]), People.NIGHT)
 	for j in 14:

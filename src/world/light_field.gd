@@ -3,7 +3,7 @@ extends Node
 ## Every lamp in the world, drawn from above into two pictures that all the shaders read.
 ## A lamp costs almost nothing, so there can be hundreds, and they can move, flicker and follow the beat.
 
-enum { STEADY, FIRE, BREATHE, BEAT }
+enum { STEADY, FIRE, BREATHE, BEAT, EVEN }
 
 const SHARP := 1024  ## pixels across the whole map for light on the ground
 const SOFT := 256    ## and for the glow in the mist

@@ -47,9 +47,11 @@ func build() -> void:
 		k.pole(p, p + Vector3(0, 0.55, 0), 0.05, 0.09, black, 5)
 		sparks.bulb(p + Vector3(0, 0.75, 0), EMBER, 1.0, 0.42, LightField.FIRE, 0.18)
 		if j % 3 == 0:
-			lights.lamp(Vector2(p.x, p.z), 5.0, EMBER, 0.85, LightField.FIRE, 0.16, 8.0)
-	sparks.cloud(Sparks.EMBERS, at(0, 0), EMBER, 1.0, 9.0, 12.0, 1)
-	lights.lamp(center, 13.0, EMBER, 0.35, LightField.FIRE, 0.7, 26.0)
+			lights.lamp(Vector2(p.x, p.z) + Vector2(cos(a), sin(a)) * 0.8, 3.6, EMBER, 1.1, LightField.FIRE, 0.16, 8.0)
+	sparks.cloud(Sparks.EMBERS, at(0, 0), EMBER, 0.45, 8.0, 14.0, 1)
+	lights.lamp(center + Vector2(1.0, 4.4), 3.2, EMBER, 3.0, LightField.FIRE, 0.2, 6.0)
+	sparks.bulb(at(1.0, 4.4, 0.5), EMBER, 2.2, 1.2, LightField.FIRE, 0.12)
+	lights.lamp(center, 8.0, EMBER, 0.10, LightField.FIRE, 0.45, 26.0)
 	# red lanterns on tall thin poles
 	for j in 84:
 		var a := rng.randf() * TAU
@@ -71,11 +73,11 @@ func build() -> void:
 		sparks.bulb(top, WARM, 1.5, 0.7, 0, 0.14)
 		lights.lamp(p, 9.0, WARM, 2.8, LightField.BREATHE, 0.55, 12.0)
 	lights.lamp(center + Vector2(9, 26), 6.0, RED, 1.6, LightField.BREATHE, 0.3, 9.0)
-	for j in 70:  # stands of spruce break the ring up
+	for j in 150:  # stands of spruce break the ring up
 		var a := floorf(rng.randf() * 8.0) * TAU / 8.0 + 0.33 + rng.randf_range(-0.13, 0.13)
 		var r := rng.randf_range(12.5, 30.0)
 		var p := round_point(a, r)
-		world.forest.plant("spruce%d" % (rng.randi() % 3), land.on(p), rng.randf_range(0.5, 0.95))
+		world.forest.plant("spruce%d" % (rng.randi() % 3), land.on(p), rng.randf_range(0.45, 1.05))
 		land.block_disc(p, 0.45)
 	# the crowd that stands: thick near the fire, thinner outside
 	for j in 1900:

@@ -18,7 +18,7 @@ void fragment() {
 	if (melt_near) {
 		vec3 to = hero.xyz + vec3(0.0, 1.0, 0.0) - eye;
 		float t = clamp(dot(w - eye, to) / dot(to, to), 0.0, 1.0);
-		float open = smoothstep(1.1, 2.4, distance(w, eye + to * t) / mix(0.35, 1.0, t)) ;
+		float open = smoothstep(1.3, 1.7, distance(w, eye + to * t) / mix(0.35, 1.0, t)) ;
 		open = max(open, smoothstep(0.90, 0.98, t));
 		open *= smoothstep(open_view.z, open_view.w, distance(w, eye));
 		if (hash2(FRAGCOORD.xy) > mix(0.0, 1.0, open)) { discard; }

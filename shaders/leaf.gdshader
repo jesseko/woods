@@ -15,7 +15,7 @@ void vertex() {
 	o.xz += vec2(sin(world_clock * 0.7 + root.x + o.y * 0.4), cos(world_clock * 0.6 + root.z)) * 0.035 * clamp((o.y - root.y) * 0.25, 0.0, 1.5);
 	vec3 view = (VIEW_MATRIX * vec4(o, 1.0)).xyz;
 	float px = -view.z / (PROJECTION_MATRIX[1][1] * VIEWPORT_SIZE.y * 0.5);
-	float real = max(UV2.x * length(MODEL_MATRIX[0].xyz), px * 0.75);
+	float real = clamp(UV2.x * length(MODEL_MATRIX[0].xyz), px * 0.75, max(px * 7.0, 0.02));
 	view.xy += UV * real;
 	VERTEX = view;
 	POSITION = PROJECTION_MATRIX * vec4(view, 1.0);

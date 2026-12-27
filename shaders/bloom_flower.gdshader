@@ -5,8 +5,8 @@ render_mode unshaded, blend_add, depth_draw_never, fog_disabled, cull_disabled;
 uniform float petals = 11.0;
 uniform float seed = 0.0;
 uniform float power = 1.0;
-uniform vec3 a_colour = vec3(0.10, 0.75, 0.95);
-uniform vec3 b_colour = vec3(0.95, 0.25, 0.50);
+uniform vec3 a_colour = vec3(0.05, 0.62, 0.90);
+uniform vec3 b_colour = vec3(0.95, 0.16, 0.42);
 varying vec3 vp;
 void vertex() { vp = (MODELVIEW_MATRIX * vec4(VERTEX, 1.0)).xyz; }
 
@@ -32,7 +32,7 @@ vec3 ring_of_petals(vec2 p, float count, float r0, float r1, float wide, float s
 	float px2 = clamp(fwidth(along), 0.0, 1.0);
 	line *= mix(smoothstep(0.5, 0.2, abs(fract(along) - 0.5)), 0.6, px2);
 	float breathe = 0.65 + 0.35 * sin(world_clock * 0.6 + h * 30.0) + pulse * 0.5;
-	return c * (0.05 + 1.5 * line * (0.3 + 0.9 * (1.0 - level)) + 0.55 * exp(-level * 3.2)) * breathe;
+	return c * (0.07 + 1.9 * line * (0.25 + 0.9 * (1.0 - level)) + 0.8 * exp(-level * 4.0) + 0.25 * smoothstep(0.93, 0.99, e)) * breathe;
 }
 
 void fragment() {
@@ -41,7 +41,7 @@ void fragment() {
 	float spin = world_clock * 0.0015;
 	vec3 c = ring_of_petals(p, petals, 0.46, 1.0, 0.94, spin, 1.0);
 	c += ring_of_petals(p, 7.0, 0.05, 0.50, 0.98, -spin * 2.0 + 0.04, 2.0) * 1.2;
-	c += mix(a_colour, vec3(1.0), 0.6) * (exp(-r * r * 260.0) * 7.0 + exp(-r * r * 40.0) * 0.8);
+	c += mix(a_colour, vec3(1.0), 0.6) * (exp(-r * r * 420.0) * 6.0 + exp(-r * r * 60.0) * 0.35);
 	c += a_colour * smoothstep(0.010, 0.0, abs(r - 0.48)) * 0.6;
 	ALBEDO = c * power * through_mist(vp);
 }

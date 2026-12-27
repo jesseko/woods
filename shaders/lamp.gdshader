@@ -17,5 +17,6 @@ void vertex() {
 void fragment() {
 	float d = length(UV - 0.5) * 2.0;
 	float edge = clamp(1.0 - d * d, 0.0, 1.0);
-	COLOR = vec4(lamp.rgb * edge * edge / (1.0 + 9.0 * d * d), 1.0);
+	bool flat_pool = floor(lamp.a) == 4.0;   // an even pool, for a whole floor
+	COLOR = vec4(lamp.rgb * edge * edge / (flat_pool ? 1.0 : 1.0 + 9.0 * d * d), 1.0);
 }

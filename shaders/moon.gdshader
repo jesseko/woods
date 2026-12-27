@@ -18,10 +18,10 @@ void fragment() {
 	float id = hash2(floor(g) + seed);
 	float mark = step(0.93, id) * step(0.5, fract(lon * 9.0)) * step(0.35, fract(lat * 5.0)) * 0.5;
 	float smudge = texture(noise_map, o.xy * 0.7 + o.z * 0.4 + seed).r;
-	vec3 c = tint * mix(0.74, 1.0, line) * (0.92 + 0.10 * id) * (0.75 + 0.45 * smudge) * (1.0 - mark);
+	vec3 c = tint * mix(0.86, 1.0, line) * (0.92 + 0.10 * id) * (0.75 + 0.45 * smudge) * (1.0 - mark);
 	vec3 nn = normalize(n);
 	vec2 dir = light_dir(w.xz, 4.0);
 	float wrap = clamp(dot(nn, normalize(vec3(dir.x, -0.35, dir.y))) * 0.6 + 0.45, 0.0, 1.0);
-	vec3 lit = (light_at(w.xz + dir * 3.0) * 0.45 + glow_at(w.xz) * 0.9) * wrap;
+	vec3 lit = (light_at(w.xz + dir * 3.0) * 0.38 + glow_at(w.xz) * 0.9) * wrap;
 	ALBEDO = c * (ambient_light * (1.4 + 1.2 * nn.y) + lit);
 }

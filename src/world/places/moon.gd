@@ -11,19 +11,19 @@ func _init() -> void:
 	radius = 31.0
 	air = Color(0.13, 0.145, 0.16)
 	air_amount = 0.42
-	ambient = Color(0.12, 0.128, 0.14)
+	ambient = Color(0.20, 0.21, 0.225)
 	saturation = 0.45
 
 
 func lay() -> void:
-	floor_rect(center, Vector2(23, 19), 0.12, 0.15, {"pattern": 2, "tint": Color(0.92, 0.93, 0.95), "cell": 2.4, "turn": 0.12, "gloss": 0.5}, 0.3, 1.0)
+	floor_rect(center, Vector2(23, 19), 0.12, 0.15, {"pattern": 2, "tint": Color(0.98, 0.98, 1.0), "cell": 2.4, "turn": 0.12, "gloss": 0.5, "seam": 0.45}, 0.3, 1.0)
 
 
 func build() -> void:
 	var k := kit()
-	lights.lamp(center + Vector2(-3, 3), 19.0, WHITE, 2.6, LightField.BREATHE, 0.5, 22.0)
-	lights.lamp(center + Vector2(9, 10), 9.0, WHITE, 2.6, LightField.BREATHE, 0.25, 12.0)
-	lights.lamp(center + Vector2(-13, -6), 8.0, WHITE, 1.0, LightField.BREATHE, 0.25, 12.0)
+	lights.lamp(center + Vector2(-2, 2), 24.0, WHITE, 1.05, LightField.EVEN, 0.45, 24.0)
+	lights.lamp(center + Vector2(9, 10), 12.0, WHITE, 1.1, LightField.BREATHE, 0.15, 12.0)
+	lights.lamp(center + Vector2(-13, -6), 10.0, WHITE, 1.1, LightField.BREATHE, 0.25, 12.0)
 	var globes: Array[Vector4] = [Vector4(-14, -7, 7.6, 3.6), Vector4(4, -6, 3.9, 3.7), Vector4(13.5, 3, 2.7, 1.6), Vector4(-17, 9, 1.4, 0.8), Vector4(20, -11, 3.5, 2.3), Vector4(-5, -19, 8.5, 3.0),
 		Vector4(10, -20, 9.0, 3.8), Vector4(-24, -17, 7.5, 3.0), Vector4(23, 12, 2.9, 1.9), Vector4(2, 14, 1.0, 0.55), Vector4(-9, 16, 8.5, 1.3), Vector4(27, -22, 8.0, 4.0)]
 	for g in globes:
@@ -46,9 +46,9 @@ func build() -> void:
 		if g.z - g.w < 1.0:
 			land.block_disc(center + Vector2(g.x, g.y), g.w * 0.75)
 	# groups on mats: circles of talk, mostly white, some black
-	for j in 105:
+	for j in 230:
 		var a := rng.randf() * TAU
-		var r := 20.0 * sqrt(rng.randf())
+		var r := 21.0 * sqrt(rng.randf())
 		var q := Vector2(cos(a) * r * 1.05, sin(a) * r * 0.88)
 		if land.is_solid(center.x + q.x, center.y + q.y) or _lane(q):
 			continue
@@ -73,8 +73,8 @@ func build() -> void:
 		k.pole(p + Vector3(0, rng.randf_range(0, 3), 0), p + Vector3(rng.randf_range(-0.4, 0.4), 26, 0), 0.010, 0.010, Color(0.02, 0.02, 0.022), 3)
 		if j % 2 == 0:
 			sparks.bulb(p + Vector3(0, rng.randf_range(1, 9), 0), RED, 0.7, 0.16, LightField.BREATHE, 0.3)
-	for j in 40:  # black trees crowd the edge
-		var a := TAU * j / 40.0
+	for j in 80:  # black trees crowd the edge
+		var a := TAU * j / 80.0
 		var r := rng.randf_range(23.0, 32.0)
 		if _lane(Vector2(cos(a), sin(a)) * r):
 			continue

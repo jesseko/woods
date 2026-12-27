@@ -54,8 +54,8 @@ func build() -> void:
 			k.pole(p + Vector3(c.x, 0, c.y), p + Vector3(c.x, q.z, c.y), 0.05 if c.x * c.y > 0 else 0.13, 0.05 if c.x * c.y > 0 else 0.13, Color(0.02, 0.018, 0.02), 4)
 		lights.lamp(xz, 9.0, PINK if warm else CYAN, 1.5, LightField.BEAT, 0.9, 18.0)
 		land.block_disc(xz, 2.3)
-	_tower(_along(-5, -19), 5.2, 14.0)
-	_tower(_along(9, -20), 4.2, 11.0)
+	_tower(_along(-6, -20), 6.4, 19.0)
+	_tower(_along(10.5, -20.5), 5.0, 14.0)
 	# blossom trees and low bushes
 	var trees := 0
 	for j in 900:
@@ -115,11 +115,11 @@ func _tower(xz: Vector2, r: float, h: float) -> void:
 		for e in 7:
 			var a := a0 + (e / 6.0 - 0.3) * 1.9
 			k.pole(p + Vector3(cos(a) * rr, 0, sin(a) * rr), p + Vector3(cos(a) * rr, hh, sin(a) * rr), 0.025, 0.025, Color(0.10, 0.11, 0.12), 3)
-	for j in 74:  # flowers climb the glass
+	for j in 92:  # flowers climb the glass
 		var t := pow(rng.randf(), 1.4)
 		var a := rng.randf_range(-0.7, 0.7) + 1.1 + (2.4 if j % 3 == 0 else 0.0) + t * 0.7
 		var o := Vector3(cos(a), 0, sin(a))
-		k.flower(p + o * r * rng.randf_range(0.80, 0.95) + Vector3(0, 0.6 + t * h * 0.62, 0), o + Vector3(rng.randf_range(-0.4, 0.4), 0.3, rng.randf_range(-0.4, 0.4)), rng.randf_range(0.28, 0.72) * (1.2 - t * 0.5), 6 + j % 3,
+		k.flower(p + o * r * rng.randf_range(0.80, 0.95) + Vector3(0, 0.8 + t * h * 0.66, 0), o + Vector3(rng.randf_range(-0.4, 0.4), 0.3, rng.randf_range(-0.4, 0.4)), rng.randf_range(0.45, 1.05) * (1.2 - t * 0.5), 6 + j % 3,
 			Color(0.95, 0.11, 0.17).lerp(Color(1.0, 0.30, 0.30), rng.randf()), 1.0 + 1.1 * (1.0 - t))
 	for j in 16:
 		var a := TAU * j / 16.0

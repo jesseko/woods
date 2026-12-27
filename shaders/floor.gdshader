@@ -7,6 +7,7 @@ uniform vec3 tint : source_color = vec3(0.6, 0.6, 0.6);
 uniform float turn = 0.0;
 uniform float cell = 0.32;
 uniform float gloss = 0.25;
+uniform float seam = 0.30;            // how dark the gaps are: 1 is no gap at all
 varying vec3 w;
 varying vec3 o;
 varying vec3 n;
@@ -49,7 +50,7 @@ void fragment() {
 		id = id * 0.6 + texture(noise_map, w.xz * 0.11).r * 0.7;
 	}
 	line = mix(line, 0.80, smoothstep(cell * 0.22, cell * 0.75, px));   // far off, seams melt into the tone
-	vec3 c = tint * mix(0.74, 1.12, id) * mix(0.30, 1.0, line);
+	vec3 c = tint * mix(0.74, 1.12, id) * mix(seam, 1.0, line);
 	vec3 lit = light_at(w.xz);
 	float up = smoothstep(0.2, 0.8, n.y);
 	vec2 dir = light_dir(w.xz, 1.2);

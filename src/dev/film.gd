@@ -6,7 +6,7 @@ extends Node
 
 ## place, seconds, camera, start (from the place's middle), points to walk to, run, hold the light up from-to, first zoom, last zoom
 const SCENES := {
-	"crossing": ["crossing", 9.0, 0, Vector2(17, 13), [Vector2(4, 3), Vector2(-6, -4), Vector2(-16, -9)], false, Vector2(3.5, 7.5), 1.05, 0.85],
+	"crossing": ["crossing", 9.0, 0, Vector2(15, 13), [Vector2(8, 9), Vector2(2, 5), Vector2(-7, 1)], false, Vector2(3.5, 7.5), 1.2, 0.95],
 	"hub": ["hub", 9.0, 0, Vector2(21, 9), [Vector2(13, 9), Vector2(7, 13), Vector2(-2, 15)], false, Vector2.ZERO, 1.55, 1.05],
 	"hub_low": ["hub", 7.0, 2, Vector2(21, 14), [Vector2(12, 9), Vector2(10.5, 3)], false, Vector2.ZERO, 1.0, 1.0],
 	"market": ["market", 9.0, 0, Vector2(9, 12), [Vector2(7, 5), Vector2(0, 3.5), Vector2(-9, 3)], false, Vector2.ZERO, 0.95, 0.75],
@@ -15,15 +15,15 @@ const SCENES := {
 	"lotus_low": ["lotus", 7.0, 2, Vector2(5, 19), [Vector2(1, 8), Vector2(0, 2)], false, Vector2(4.0, 7.0), 1.1, 1.0],
 	"blossom": ["blossom", 9.0, 0, Vector2(-16, 11), [Vector2(-4, 1), Vector2(-3, -6)], false, Vector2.ZERO, 1.25, 1.0],
 	"blossom_low": ["blossom", 8.0, 2, Vector2(-28, 20), [Vector2(-10, 7), Vector2(3, -2)], true, Vector2.ZERO, 1.2, 1.0],
-	"bloom": ["bloom", 9.0, 0, Vector2(22, -21), [Vector2(9, -7), Vector2(2, 0), Vector2(-6, 9)], false, Vector2.ZERO, 1.2, 0.9],
-	"pond": ["pond", 9.0, 0, Vector2(23, -10), [Vector2(24, 2), Vector2(20, 14)], false, Vector2.ZERO, 1.1, 0.95],
+	"bloom": ["bloom", 9.0, 0, Vector2(9, 4), [Vector2(4, 9), Vector2(0, 16), Vector2(-4, 20)], false, Vector2.ZERO, 1.3, 1.0],
+	"pond": ["pond", 9.0, 0, Vector2(23, 13), [Vector2(18, 13), Vector2(14, 18), Vector2(6, 22)], false, Vector2.ZERO, 1.2, 0.95],
 	"pond_low": ["pond", 7.0, 2, Vector2(29, 12), [Vector2(21, 9)], false, Vector2.ZERO, 1.2, 1.0],
-	"tree": ["tree", 9.0, 0, Vector2(27, 6), [Vector2(24, 1), Vector2(12, -3), Vector2(8, 4)], false, Vector2(6.0, 9.0), 1.3, 1.0],
+	"tree": ["tree", 9.0, 0, Vector2(6, 25), [Vector2(5, 17), Vector2(3, 10), Vector2(-3, 9.5)], false, Vector2(5.5, 8.6), 1.35, 1.05],
 	"tree_low": ["tree", 7.0, 2, Vector2(2, 27), [Vector2(1, 14), Vector2(1, 9)], false, Vector2.ZERO, 1.7, 1.4],
-	"well": ["tree", 7.0, 1, Vector2(26, 27), [Vector2(22, 20), Vector2(21.5, 19.5)], false, Vector2.ZERO, 0.75, 0.5],
-	"moon": ["moon", 9.0, 0, Vector2(20, -10), [Vector2(6, -2), Vector2(-6, 4), Vector2(-14, 9)], false, Vector2.ZERO, 1.05, 0.85],
+	"well": ["tree", 7.0, 0, Vector2(26, 24), [Vector2(23, 20), Vector2(22, 19.5)], false, Vector2.ZERO, 0.75, 0.55],
+	"moon": ["moon", 9.0, 0, Vector2(16, 6), [Vector2(9, 5), Vector2(3, 6), Vector2(-4, 6)], false, Vector2.ZERO, 1.15, 0.9],
 	"moon_low": ["moon", 7.0, 2, Vector2(22, -11), [Vector2(4, -1)], false, Vector2.ZERO, 1.2, 1.0],
-	"ball": ["ball", 9.0, 0, Vector2(10, -13), [Vector2(9, -4), Vector2(2, 3), Vector2(-7, 8)], false, Vector2.ZERO, 1.0, 0.8],
+	"ball": ["ball", 9.0, 0, Vector2(10, 4), [Vector2(3, 4), Vector2(-3, 6), Vector2(-8, 8)], false, Vector2.ZERO, 1.05, 0.8],
 	"ball_low": ["ball", 8.0, 2, Vector2(12, -14), [Vector2(9, -5), Vector2(1, 3)], false, Vector2.ZERO, 1.0, 1.0],
 }
 const ORDER := "crossing,hub,market,market_low,lotus,blossom_low,bloom,moon,ball_low,ball,pond,tree,well"

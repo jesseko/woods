@@ -2,8 +2,8 @@ shader_type spatial;
 render_mode unshaded, blend_add, depth_draw_never, fog_disabled, cull_disabled;
 // A block of clear crystal: bright edges, inner planes, dust inside.
 #include "world.gdshaderinc"
-uniform vec3 low = vec3(0.20, 0.22, 0.95);
-uniform vec3 high = vec3(0.62, 0.55, 1.0);
+uniform vec3 low = vec3(0.10, 0.16, 0.95);
+uniform vec3 high = vec3(0.55, 0.38, 1.0);
 varying vec3 o;
 varying vec3 n;
 varying vec3 vp;
@@ -28,5 +28,6 @@ void fragment() {
 	}
 	float shards = step(0.5, fract((o.x + o.y * 0.5) * 3.7 + n.x)) * 0.05 + step(0.5, fract((o.z - o.y * 0.7) * 2.9 + n.z)) * 0.05;
 	vec3 c = mix(low, high, clamp(o.y + 0.5, 0.0, 1.0));
-	ALBEDO = (c * (0.05 + plane + shards + edge * 0.9) + vec3(0.9, 0.8, 1.0) * dust * 0.35) * through_mist(vp);
+	float side = 0.55 + 0.45 * abs(n.x) + 0.5 * step(0.5, n.y);
+	ALBEDO = (c * (0.10 + 0.42 * plane + 1.6 * shards * side + edge * 1.3) * side + vec3(0.9, 0.8, 1.0) * dust * 0.10) * through_mist(vp);
 }

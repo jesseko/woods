@@ -4,7 +4,7 @@ extends Place
 const AMBER := Color(1.0, 0.56, 0.24)
 const BULB := Color(1.0, 0.66, 0.34)
 const IRON := Color(0.030, 0.040, 0.046)
-const PAINT := Color(0.042, 0.078, 0.092)
+const PAINT := Color(0.055, 0.115, 0.14)
 const WOOD := Color(0.085, 0.062, 0.046)
 const DECK := 0.55
 
@@ -85,7 +85,7 @@ func _cabin(k: Kit, c: Vector3, s: Vector3, colour: Color, lit: float) -> void:
 				var w := rng.randf_range(0.7, 1.2)
 				var on := rng.randf() < lit
 				k.block(at_p, Vector3(w + 0.14, 0.98, 0.05), IRON, yaw)
-				k.block(at_p + out * 0.02, Vector3(w, 0.84, 0.05), Color(1.0, 0.50, 0.18) * rng.randf_range(0.7, 1.1) if on else Color(0.05, 0.10, 0.12), yaw, 1.0 if on else 0.05)
+				k.block(at_p + out * 0.02, Vector3(w, 0.84, 0.05), Color(1.0, 0.36, 0.09) * rng.randf_range(0.9, 1.5) if on else Color(0.05, 0.10, 0.12), yaw, 1.0 if on else 0.05)
 				k.block(at_p + out * 0.05, Vector3(0.04, 0.86, 0.04), IRON, yaw)
 				k.block(at_p + out * 0.05, Vector3(w, 0.04, 0.04), IRON, yaw)
 				if on:
@@ -154,7 +154,7 @@ func _machine_house() -> void:
 	_railing(k, p3(7.7, 3.55, -1.3), p3(7.7, 3.55, -7.5))
 	# light spilling out under the house
 	for q: Vector3 in [Vector3(-8.5, 0.8, 6.0), Vector3(-4.5, 1.1, 7.0), Vector3(-0.5, 0.9, 6.0), Vector3(5.0, -0.6, 6.0), Vector3(8.4, -4.5, 5.0), Vector3(-12.4, -5.0, 6.0), Vector3(-5.0, -10.8, 7.0)]:
-		lights.lamp(center + Vector2(q.x, q.y), q.z, AMBER, 2.6, LightField.STEADY, 0.35, q.z * 1.3)
+		lights.lamp(center + Vector2(q.x, q.y), q.z, AMBER, 5.0, LightField.STEADY, 0.35, q.z * 1.3)
 	for i in 34:
 		sparks.bulb(p3(-11.0 + i * 0.41, 3.0 - 0.18 * absf(sin(i * 0.8)), 0.55), BULB, 1.5, 0.30, 0, 0.18)
 	_shop(k, Vector2(-9.0, -1.2), 0.0, 3.2)
@@ -198,8 +198,8 @@ func _shop(k: Kit, q: Vector2, yaw: float, wide: float) -> void:
 
 func _awnings() -> void:
 	var k := kit()
-	for a: Array in [[Vector2(-17, 9), 5.5, 4.6, 0.25, Color(0.34, 0.19, 0.09), 0.10], [Vector2(-7, 14), 4.8, 4.2, -0.15, Color(0.36, 0.21, 0.11), 0.09], [Vector2(15, 3), 5.6, 4.8, 0.1, Color(0.16, 0.27, 0.31), 0.02],
-			[Vector2(16, 14), 5.2, 5.2, -0.3, Color(0.15, 0.26, 0.30), 0.02], [Vector2(3, 18), 4.6, 4.0, 0.35, Color(0.32, 0.19, 0.11), 0.08], [Vector2(14, -14), 5.2, 4.4, 0.2, Color(0.15, 0.25, 0.29), 0.02], [Vector2(-20, -10), 4.2, 4.6, 0.0, Color(0.16, 0.27, 0.31), 0.02]]:
+	for a: Array in [[Vector2(-17, 9), 4.6, 3.8, 0.25, Color(0.34, 0.19, 0.09), 0.10], [Vector2(-8, 16), 3.8, 3.2, -0.15, Color(0.36, 0.21, 0.11), 0.09], [Vector2(17.5, 1), 3.8, 4.0, 0.1, Color(0.16, 0.27, 0.31), 0.02],
+			[Vector2(17, 16), 4.6, 4.4, -0.3, Color(0.15, 0.26, 0.30), 0.02], [Vector2(3.5, 20), 3.8, 3.0, 0.35, Color(0.32, 0.19, 0.11), 0.08], [Vector2(14, -15), 4.6, 4.0, 0.2, Color(0.15, 0.25, 0.29), 0.02], [Vector2(-20, -10), 4.2, 4.6, 0.0, Color(0.16, 0.27, 0.31), 0.02]]:
 		var c: Vector2 = a[0]
 		var w: float = a[1]
 		var d: float = a[2]
@@ -233,7 +233,7 @@ func _stalls() -> void:
 		k.block(foot + Vector3(0, 3.2, 0), Vector3(0.40, 0.45, 0.40), Color(1.0, 0.55, 0.20), 0.3, 1.5)
 		k.block(foot + Vector3(0, 3.5, 0), Vector3(0.55, 0.08, 0.55), IRON, 0.3)
 		sparks.bulb(foot + Vector3(0, 3.2, 0), AMBER, 1.3, 1.5, LightField.FIRE, 0.0)
-		lights.lamp(center + q, 7.5, AMBER, 2.1, LightField.FIRE, 0.4, 9.0)
+		lights.lamp(center + q, 7.5, AMBER, 3.6, LightField.FIRE, 0.4, 9.0)
 		land.block_disc(center + q, 0.4)
 	for j in 40:  # crates, sacks, pots
 		var q := Vector2(rng.randf_range(-23, 23), rng.randf_range(-22, 22))

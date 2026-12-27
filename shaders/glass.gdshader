@@ -4,7 +4,7 @@ render_mode unshaded, blend_add, depth_draw_never, fog_disabled, cull_disabled;
 #include "world.gdshaderinc"
 uniform vec3 top_colour = vec3(0.25, 0.75, 0.95);
 uniform float ribs = 60.0;
-uniform float power = 0.35;
+uniform float power = 0.62;
 varying vec3 vp;
 void vertex() { vp = (MODELVIEW_MATRIX * vec4(VERTEX, 1.0)).xyz; }
 void fragment() {
