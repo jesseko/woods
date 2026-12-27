@@ -16,6 +16,7 @@ var air := Color(0.05, 0.08, 0.11)
 var air_amount := 1.0
 var ambient := Color(0.13, 0.155, 0.19)
 var place_saturation := 1.0
+var focus := 45.0
 var from_above := 0.0  ## 1 with the camera high up, 0 behind the shoulder
 
 
@@ -87,11 +88,12 @@ func _process(dt: float) -> void:
 	mist.set_shader_parameter("low_thick", lerpf(0.9, 2.6, from_above))
 	var a := ambient.srgb_to_linear() * t.night_light
 	RenderingServer.global_shader_parameter_set("ambient_light", Vector3(a.r, a.g, a.b))
+	mist.set_shader_parameter("focus", focus * from_above)
 	mist.set_shader_parameter("low_light", 0.5 * t.mist_near_ground)
 	mist.set_shader_parameter("high_light", t.mist_high)
 	mist.set_shader_parameter("wisps", t.mist_wisps)
 	mist.set_shader_parameter("far_colour", air)
-	mist.set_shader_parameter("far_mist", air_amount * t.mist_high)
+	mist.set_shader_parameter("far_mist", air_amount * t.mist_high * lerpf(2.0, 1.0, from_above))
 	environment.glow_intensity = 0.85 * t.bloom
 	environment.tonemap_exposure = t.exposure
 	environment.adjustment_saturation = t.saturation * place_saturation

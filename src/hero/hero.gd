@@ -120,7 +120,7 @@ func _process(dt: float) -> void:
 	if sitting:
 		hand.y = 0.35
 	_glow.position = hand
-	var power := tuning.lantern * lerpf(0.55, 1.9, holding)
+	var power := tuning.lantern * lerpf(0.40, 1.7, holding)
 	RenderingServer.global_shader_parameter_set("hero", Vector4(global_position.x, global_position.y, global_position.z, holding))
 	world.lights.carry(Vector2(nx, nz) + Vector2(sin(yaw), cos(yaw)) * 0.4, tuning.lantern_reach * lerpf(1.0, 1.7, holding), Color(1.0, 0.60, 0.32), power, 0.10 * power)
 

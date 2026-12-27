@@ -93,6 +93,7 @@ func _make_materials() -> void:
 	materials.trunk.set_shader_parameter("melt_near", true)
 	materials.trunk.set_shader_parameter("reach", 7.0)
 	materials.blossom.set_shader_parameter("glow", 0.12)
+	materials.blossom.set_shader_parameter("tall", false)
 	materials.shadow = People.shadow_material()
 	look.shadows.append(materials.shadow)
 

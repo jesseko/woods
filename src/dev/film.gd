@@ -7,13 +7,13 @@ extends Node
 ## place, seconds, camera, start (from the place's middle), points to walk to, run, hold the light up from-to, first zoom, last zoom
 const SCENES := {
 	"crossing": ["crossing", 9.0, 0, Vector2(17, 13), [Vector2(4, 3), Vector2(-6, -4), Vector2(-16, -9)], false, Vector2(3.5, 7.5), 1.05, 0.85],
-	"hub": ["hub", 9.0, 0, Vector2(-26, 10), [Vector2(-16, 9), Vector2(-9, 13.5), Vector2(2, 15), Vector2(14, 12)], false, Vector2.ZERO, 1.5, 1.05],
+	"hub": ["hub", 9.0, 0, Vector2(21, 9), [Vector2(13, 9), Vector2(7, 13), Vector2(-2, 15)], false, Vector2.ZERO, 1.55, 1.05],
 	"hub_low": ["hub", 7.0, 2, Vector2(21, 14), [Vector2(12, 9), Vector2(10.5, 3)], false, Vector2.ZERO, 1.0, 1.0],
-	"market": ["market", 9.0, 0, Vector2(21, 11), [Vector2(9, 10.5), Vector2(-3, 9.5), Vector2(-12, 5)], false, Vector2.ZERO, 0.95, 0.72],
+	"market": ["market", 9.0, 0, Vector2(9, 12), [Vector2(7, 5), Vector2(0, 3.5), Vector2(-9, 3)], false, Vector2.ZERO, 0.95, 0.75],
 	"market_low": ["market", 8.0, 2, Vector2(8, 21), [Vector2(8, 11), Vector2(3.5, 5)], false, Vector2.ZERO, 1.0, 1.0],
-	"lotus": ["lotus", 9.0, 0, Vector2(6, 22), [Vector2(3, 12), Vector2(0, 4), Vector2(-3, -6)], false, Vector2.ZERO, 1.25, 0.95],
+	"lotus": ["lotus", 9.0, 0, Vector2(4, 11), [Vector2(1.6, 5), Vector2(-1, -2), Vector2(-3, -9)], false, Vector2.ZERO, 1.25, 1.0],
 	"lotus_low": ["lotus", 7.0, 2, Vector2(5, 19), [Vector2(1, 8), Vector2(0, 2)], false, Vector2(4.0, 7.0), 1.1, 1.0],
-	"blossom": ["blossom", 9.0, 0, Vector2(-26, 19), [Vector2(-10, 7), Vector2(3, -2), Vector2(16, -11)], true, Vector2.ZERO, 1.2, 1.0],
+	"blossom": ["blossom", 9.0, 0, Vector2(-16, 11), [Vector2(-4, 1), Vector2(-3, -6)], false, Vector2.ZERO, 1.25, 1.0],
 	"blossom_low": ["blossom", 8.0, 2, Vector2(-28, 20), [Vector2(-10, 7), Vector2(3, -2)], true, Vector2.ZERO, 1.2, 1.0],
 	"bloom": ["bloom", 9.0, 0, Vector2(22, -21), [Vector2(9, -7), Vector2(2, 0), Vector2(-6, 9)], false, Vector2.ZERO, 1.2, 0.9],
 	"pond": ["pond", 9.0, 0, Vector2(23, -10), [Vector2(24, 2), Vector2(20, 14)], false, Vector2.ZERO, 1.1, 0.95],

@@ -5,7 +5,7 @@ extends Resource
 @export_group("Light")
 @export_range(0.0, 3.0) var lamp_strength := 1.0      ## every lamp at once
 @export_range(0.0, 4.0) var night_light := 1.0        ## the faint blue light that is everywhere
-@export_range(0.0, 1.0) var people_darkness := 0.55   ## how much people stay dark shapes
+@export_range(0.0, 1.0) var people_darkness := 0.68   ## how much people stay dark shapes
 @export_range(0.0, 4.0) var people_edge_light := 1.5
 @export_range(0.0, 1.0) var shadow_strength := 0.8
 @export_group("Mist")

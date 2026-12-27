@@ -5,6 +5,7 @@ render_mode unshaded, fog_disabled, cull_disabled;
 uniform vec3 colour = vec3(1.0);     // multiplies the dots: white for a dark pine, pink for blossom
 uniform float glow = 0.0;            // blossom gives off a little of its own light
 uniform bool melt_near = true;
+uniform bool tall = true;            // pines also open up overhead; blossom only where it hides you
 uniform float reach = 6.0;
 varying vec3 col;
 varying float keep;
@@ -29,7 +30,7 @@ void vertex() {
 		vec3 to = hero.xyz + vec3(0.0, 1.0, 0.0) - eye;
 		float t = clamp(dot(o - eye, to) / dot(to, to), 0.0, 1.0);
 		keep = mix(0.05, 1.0, max(smoothstep(2.0, 7.0, distance(o, eye + to * t)), smoothstep(0.92, 1.0, t)));
-		keep *= smoothstep(open_view.x, open_view.y, length(view));
+		if (tall) { keep *= smoothstep(open_view.x, open_view.y, length(view)); }
 		if (keep < 0.01 || hash1(float(VERTEX_ID / 4)) > keep) { POSITION = vec4(0.0, 0.0, -10.0, 1.0); }
 	}
 }

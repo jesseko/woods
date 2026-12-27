@@ -15,7 +15,7 @@ func _init() -> void:
 	radius = 38.0
 	air = Color(0.17, 0.12, 0.20)
 	air_amount = 0.40
-	ambient = Color(0.13, 0.13, 0.175)
+	ambient = Color(0.16, 0.165, 0.215)
 
 
 func _along(u: float, s: float) -> Vector2:  # u runs along the walk, s across
@@ -120,12 +120,12 @@ func _tower(xz: Vector2, r: float, h: float) -> void:
 		var a := rng.randf_range(-0.7, 0.7) + 1.1 + (2.4 if j % 3 == 0 else 0.0) + t * 0.7
 		var o := Vector3(cos(a), 0, sin(a))
 		k.flower(p + o * r * rng.randf_range(0.80, 0.95) + Vector3(0, 0.6 + t * h * 0.62, 0), o + Vector3(rng.randf_range(-0.4, 0.4), 0.3, rng.randf_range(-0.4, 0.4)), rng.randf_range(0.28, 0.72) * (1.2 - t * 0.5), 6 + j % 3,
-			Color(1.0, 0.26, 0.30).lerp(Color(1.0, 0.50, 0.48), rng.randf()), 1.1 + 0.9 * (1.0 - t))
+			Color(0.95, 0.11, 0.17).lerp(Color(1.0, 0.30, 0.30), rng.randf()), 1.0 + 1.1 * (1.0 - t))
 	for j in 16:
 		var a := TAU * j / 16.0
 		var q := xz + Vector2(cos(a), sin(a)) * r * rng.randf_range(0.95, 1.35)
 		world.forest.plant("bush%d" % (j % 2), land.on(q), rng.randf_range(1.6, 2.6), Color(1.0, 0.64, 0.62))
-	sparks.bulb(p + Vector3(0, 1.4, 0), SALMON, 0.9, 6.0, LightField.BEAT, 0.0)
+	sparks.bulb(p + Vector3(0, 1.4, 0), Color(1.0, 0.38, 0.32), 0.8, 5.0, LightField.BEAT, 0.0)
 	sparks.bulb(p + Vector3(0, h * 0.85, 0), CYAN, 0.35, 5.0, LightField.BREATHE, 0.0)
 	lights.lamp(xz, r * 2.6, SALMON, 3.4, LightField.BREATHE, 1.5, r * 3.2)
 	land.block_disc(xz, r * 1.1)

@@ -14,7 +14,7 @@ func _init() -> void:
 	radius = 34.0
 	air = Color(0.06, 0.13, 0.17)
 	air_amount = 0.35
-	ambient = Color(0.14, 0.175, 0.21)
+	ambient = Color(0.17, 0.21, 0.25)
 
 
 func lay() -> void:
@@ -69,7 +69,7 @@ func build() -> void:
 			var q := xz + Vector2(cos(a), sin(a)) * r
 			folk.add(land.on(q), a + rng.randf_range(-1.2, 1.2), pick(["swirl", "swirl", "swirl", "idle", "bow"]), People.GOWN, pick([People.BLACK_GOWN, People.BLACK_GOWN, People.NIGHT, People.WINE]), 0.0, 1.06)
 	# the crowd, packed close behind the steps and looser further out
-	for j in 2800:
+	for j in 5200:
 		var a := rng.randf() * TAU
 		var r := 29.0 * sqrt(rng.randf())
 		var p := round_point(a, r)

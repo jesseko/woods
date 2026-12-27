@@ -109,7 +109,8 @@ func _process(dt: float) -> void:
 	lens = lerpf(lens, t.above_lens if above else t.behind_lens, k)
 	var ahead := Vector3(hero.velocity.x, 0, hero.velocity.z) * (0.45 if above else 0.12)
 	_at = _at.lerp(hero.global_position + ahead + Vector3(0, lerpf(1.35, 1.0, _mix), 0), 1.0 - exp(-dt * t.ease))
-	aim(_at, turn, tilt, distance, lens)
+	var up_screen := Vector3(-sin(turn), 0, -cos(turn)) * t.above_lead * _mix * minf(zoom, 1.2)  # leave more of the view ahead than behind
+	aim(_at + up_screen, turn, tilt, distance, lens)
 
 
 func aim(at: Vector3, about: float, down: float, far: float, wide: float) -> void:
@@ -127,3 +128,4 @@ func see(far: float) -> void:
 	var high := smoothstep(12.0, 32.0, far)
 	RenderingServer.global_shader_parameter_set("open_view", Vector4(lerpf(1.5, far * 0.80, high), lerpf(5.0, far * 1.05, high), lerpf(0.4, far * 0.66, high), lerpf(1.2, far * 0.74, high)))
 	world.look.from_above = high
+	world.look.focus = far

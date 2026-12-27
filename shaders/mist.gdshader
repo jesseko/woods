@@ -12,6 +12,7 @@ uniform float high_light = 1.0;
 uniform float wisps = 0.7;
 uniform vec3 far_colour : source_color = vec3(0.05, 0.08, 0.11);
 uniform float far_mist = 1.0;
+uniform float focus = 0.0;         // from above: how far off the player is. The air this side of them stays clear
 
 void vertex() { POSITION = vec4(VERTEX.xy, 1.0, 1.0); }
 
@@ -47,6 +48,7 @@ void fragment() {
 		float lo = exp(-h / low_height);
 		float hi = exp(-h / high_height);
 		float thick = mist_thickness * (hi * 0.7 + lo * low_thick) * w;
+		if (focus > 0.0) { thick *= mix(0.22, 1.5, smoothstep(focus * 0.85, focus * 1.7, start + u * span)); }
 		vec3 glow = light_at(p.xz) * lo * low_light + glow_at(p.xz) * hi * high_light + far_colour * hi * far_mist;
 		float t = exp(-thick * dt);
 		sum += clear * glow * (1.0 - t);

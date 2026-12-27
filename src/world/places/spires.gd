@@ -12,7 +12,7 @@ func _init() -> void:
 	radius = 31.0
 	air = Color(0.19, 0.225, 0.265)
 	air_amount = 0.5
-	ambient = Color(0.25, 0.28, 0.32)
+	ambient = Color(0.31, 0.345, 0.385)
 
 
 func lay() -> void:
@@ -78,7 +78,7 @@ func build() -> void:
 		world.forest.plant("spruce%d" % (rng.randi() % 3), land.on(p), rng.randf_range(0.5, 0.95))
 		land.block_disc(p, 0.45)
 	# the crowd that stands: thick near the fire, thinner outside
-	for j in 1150:
+	for j in 1900:
 		var a := rng.randf() * TAU
 		var r := 10.2 + 17.0 * pow(rng.randf(), 1.5)
 		var p := round_point(a, r)

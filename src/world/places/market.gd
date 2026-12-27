@@ -13,9 +13,9 @@ func _init() -> void:
 	title = "Lantern Market"
 	center = Vector2(-76, -66)
 	radius = 34.0
-	air = Color(0.22, 0.56, 0.64)
-	air_amount = 1.25
-	ambient = Color(0.12, 0.175, 0.20)
+	air = Color(0.24, 0.58, 0.68)
+	air_amount = 1.1
+	ambient = Color(0.17, 0.24, 0.275)
 
 
 func lay() -> void:
