@@ -3,8 +3,11 @@
 All of it is composed and synthesized by the scripts in `scripts/`. No samples, no recordings, nobody else's melody.
 Nobody has listened to it yet: it was checked by measuring only.
 
+**Final set as of 11:21 UTC, 27 Dec.** File names and lengths will not change if it is improved later.
+To hear it outside the game: `listen/` has five mp3s, first `0_walk_through_the_woods.mp3`, a mock-up of walking through all the places.
+
 ## 1. The score (`score/*.ogg`): use this for the world
-One piece in 21 layers. **84 BPM, 4/4, 48 bars, D minor, 137.14 s (6,048,000 samples at 44.1 kHz).** Every layer is exactly
+One piece in 23 layers. **84 BPM, 4/4, 48 bars, D minor, 137.14 s (6,048,000 samples at 44.1 kHz).** Every layer is exactly
 that long and loops at the file ends (import with loop on, offset 0). Start all of them together and never stop them; a
 place is a mix, so walking between places is only volume changes. `manifest.json` has the mix for each place id, in dB.
 A layer not listed for a place is silent (-60 dB or lower).
@@ -28,6 +31,8 @@ fade each layer's volume towards the place mix over 3 to 5 seconds. Suggested bu
 | tree_piano, tree_strings | the theme on felt piano; strings that swell |
 | moon_drone | one low drone, a breathy call, knocks on wood |
 | ball_musicbox | a music box waltz: three beats against the four, both meet again at the loop |
+
+The drums thin out in bars 33 to 39 and build back by bar 48, so standing still in one place does not feel like a short loop.
 
 Crowd size can push the drums too: the beat layers (`hub_drums`, `market_beat`, `blossom_beat`, `bloom_perc`) sound fine from -12 to 0 dB.
 
@@ -59,4 +64,4 @@ screen, a mini world of its own, or just listening. Lantern Market 84 BPM, Petal
 
 ## Changing things
 `scripts/lib.py` instruments and effects; `score.py` the score's notes; `mixdown.py` levels and place mixes; `sfx.py` sounds; `tracks.py` the four tracks.
-Run `python3 score.py [layer]`, then `python3 mixdown.py`. Needs numpy, scipy, numba, soundfile, pyloudnorm and ffmpeg.
+Run `python3 score.py [layer]`, then `python3 mixdown.py`; `build_music.py` for the four tracks, `listen.py` for the mp3s, `check.py` for seams and peaks. Working files go to /tmp/w, so render everything once in a fresh session. Needs numpy, scipy, numba, soundfile, pyloudnorm and ffmpeg.
