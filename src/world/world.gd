@@ -28,6 +28,12 @@ var materials := {}
 var paths: Array[PackedVector2Array] = []
 var rng := RandomNumberGenerator.new()
 var ready_in := 0
+var links := {}                       ## place id -> [[other id, points from here to there], ...]
+var extra := Sparks.new()
+var crowd := Crowd.new()
+
+const ROADS: Array = [["ball", "market"], ["market", "lotus"], ["lotus", "blossom"], ["blossom", "bloom"], ["bloom", "pond"], ["pond", "tree"], ["tree", "moon"],
+	["moon", "crossing"], ["crossing", "ball"], ["hub", "crossing"], ["hub", "market"], ["hub", "lotus"], ["hub", "blossom"], ["hub", "bloom"], ["hub", "pond"], ["hub", "tree"], ["crossing", "tree"]]
 
 
 func _ready() -> void:
@@ -47,22 +53,34 @@ func _ready() -> void:
 		add_child(places[id])
 		places[id].start(self)
 		places[id].lay()
+	_make_roads()
 	land.publish()
 	land.build_mesh(self, materials.ground)
 	for id: String in places:
 		places[id].build()
 		places[id].finish()
+	_light_roads()
 	_plant_forest()
 	add_child(forest)
 	forest.publish(self)
 	add_child(folk)
 	folk.publish()
+	var shown := 0
+	for p in folk.candles:
+		extra.bulb(p, Color(1.0, 0.70, 0.40), 1.0, 0.34, LightField.FIRE, 0.18)
+		shown += 1
+		if shown % 4 == 0:
+			lights.lamp(Vector2(p.x, p.z), 2.6, Color(1.0, 0.62, 0.32), 0.5, LightField.FIRE)
+	add_child(extra)
+	extra.publish(AABB(Vector3(-160, -5, -160), Vector3(320, 40, 320)))
 	for node in folk.get_children():
 		var m: ShaderMaterial = node.material_override
 		if m.shader.resource_path.ends_with("person.gdshader"):
 			if not look.people.has(m): look.people.append(m)
 		elif not look.shadows.has(m): look.shadows.append(m)
 	lights.publish()
+	add_child(crowd)
+	crowd.setup(self)
 	ready_in = Time.get_ticks_msec() - t0
 	print("woods: %d people standing or sitting, %d trees, ready in %d ms" % [folk.count, forest.count, ready_in])
 
@@ -77,6 +95,47 @@ func _make_materials() -> void:
 	materials.blossom.set_shader_parameter("glow", 0.12)
 	materials.shadow = People.shadow_material()
 	look.shadows.append(materials.shadow)
+
+
+## Trodden ways between the places, each with a few low lamps. Walkers follow the same points.
+func _make_roads() -> void:
+	for road: Array in ROADS:
+		if not places.has(road[0]) or not places.has(road[1]):
+			continue
+		var a: Place = places[road[0]]
+		var b: Place = places[road[1]]
+		var d := (b.center - a.center).normalized()
+		var from := a.center + d * a.radius * 0.80
+		var to := b.center - d * b.radius * 0.80
+		var bow := Vector2(-d.y, d.x) * rng.randf_range(4.0, 8.0) * (1.0 if rng.randf() < 0.5 else -1.0)
+		var pts := PackedVector2Array()
+		var count := maxi(int(from.distance_to(to) / 4.0), 3)
+		for k in count + 1:
+			var t := float(k) / count
+			pts.append(from.lerp(to, t) + bow * sin(t * PI) + Vector2(-d.y, d.x) * sin(t * TAU) * 2.0)
+		paths.append(pts)
+		land.wear(pts, 2.6)
+		var back := pts.duplicate()
+		back.reverse()
+		for pair: Array in [[a.id, b.id, pts], [b.id, a.id, back]]:
+			if not links.has(pair[0]):
+				links[pair[0]] = []
+			links[pair[0]].append([pair[1], pair[2]])
+
+
+func _light_roads() -> void:
+	var k := Kit.new()
+	var white := Color(1.0, 0.92, 0.82)
+	for pts in paths:
+		for j in range(1, pts.size() - 1, 3):
+			var d := (pts[j + 1] - pts[j - 1]).normalized()
+			var p := pts[j] + Vector2(-d.y, d.x) * (3.1 if (j / 3) % 2 else -3.1)
+			var foot := land.on(p)
+			k.pole(foot, foot + Vector3(0, 0.9, 0), 0.03, 0.025, Color(0.03, 0.03, 0.033), 4)
+			k.block(foot + Vector3(0, 1.0, 0), Vector3(0.16, 0.22, 0.16), Color(1.0, 0.85, 0.66), 0.0, 1.8)
+			extra.bulb(foot + Vector3(0, 1.0, 0), white, 0.9, 0.5, LightField.BREATHE, 0.0)
+			lights.lamp(p, 7.5, white, 1.5, LightField.BREATHE, 0.22, 9.0)
+	add_child(k.node(materials.solid))
 
 
 ## Tall pines and spruces everywhere that no place or path needs.
@@ -122,9 +181,18 @@ func send_ripple(p: Vector2, strength: float, reach: float) -> void:
 	_ripple = [p, 0.0, strength, reach]
 
 var _ripple: Array = []
+var focus: Node3D     ## whom the world is being looked at through
+var here: Place
 
 
 func _process(dt: float) -> void:
+	if focus:
+		var p := Vector2(focus.global_position.x, focus.global_position.z)
+		here = settle(p, 1.0 - exp(-dt * 0.9))
+		for id: String in places:
+			var away: float = p.distance_to(places[id].center) - places[id].radius
+			if away < 40.0:
+				places[id].live(dt, clampf(1.0 - away / 40.0, 0.0, 1.0))
 	if _ripple.is_empty():
 		return
 	_ripple[1] += dt * 5.5

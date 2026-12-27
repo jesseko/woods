@@ -103,6 +103,12 @@ def outfit(name, p):
         s = lathe(p, [.50, .7, .9, 1.04, 1.1], [.245, .215, .165, .115, .11], .85, .06, 8)
         long_hair = (capsule(p, V(0, 1.62, -.05), V(0, 1.28, -.095), .082, .052), HAIR)
         return head(p, .96) + arms(p, .85) + torso(p, .88, .92) + legs(p, .85) + [(s, BOTTOM), hair_ball(1.05), long_hair]
+    if name == "hero":  # a long open coat, a scarf wound twice, hair tied up
+        coat = lathe(p, [.42, .62, .85, 1.05, 1.25, 1.41], [.265, .235, .200, .168, .185, .13], .80, .05, 5)
+        coat = np.maximum(coat, -capsule(p, V(0, .30, .24), V(0, .98, .19), .085, .01))
+        a = np.arctan2(p[..., 2], p[..., 0])
+        wrap = np.hypot(np.hypot(p[..., 0], p[..., 2] * 1.1) - .088, (p[..., 1] - 1.435 - .018 * np.sin(a + 1.0)) * .8) - .040
+        return head(p, .97) + arms(p, 1.12, 1.3) + torso(p, .98) + legs(p, 1.02, True) + [(coat, TOP), (wrap, EXTRA), hair_ball(1.05), (ball(p, V(0, 1.735, -.06), V(.048, .045, .048)), HAIR)]
     raise ValueError(name)
 
 def field(name, p):
@@ -140,7 +146,7 @@ def weights(v, part, name):
     x, y, z = v.T
     w = np.zeros((len(v), NB))
     st = lambda a, b, t: (lambda u: u * u * (3 - 2 * u))(np.clip((t - a) / (b - a), 0, 1))
-    skirt = {"gown": 1.0, "robe": .9, "cloak": .9, "dress": 1.04, "hat": .92, "trousers": .88}[name]
+    skirt = {"gown": 1.0, "robe": .9, "cloak": .9, "dress": 1.04, "hat": .92, "trousers": .88, "hero": .96}[name]
     # trunk
     up = st(.98, 1.18, y)
     w[:, 0], w[:, 1] = 1 - up, up
@@ -331,8 +337,8 @@ CLIPS = [  # name, function, seconds for one loop
 
 if __name__ == "__main__":
     out = Pack(sys.argv[1])
-    for name in ("gown", "trousers", "robe", "cloak", "hat", "dress"):
-        for level, tris in (("near", 5200), ("crowd", 1050), ("far", 360)):
+    for name in ("gown", "trousers", "robe", "cloak", "hat", "dress", "hero"):
+        for level, tris in (("near", 5200),) if name == "hero" else (("crowd", 1050), ("far", 360)):
             v, n, f, part = build(name, tris)
             idx, w = weights(v, part, name)
             out.mesh(f"person_{name}_{level}", v, n, f, uv2=np.stack([part.astype(float), v[:, 1]], 1), c0=idx, c1=w)

@@ -4,7 +4,7 @@ render_mode unshaded;
 uniform sampler2D screen : hint_screen_texture, filter_linear, repeat_disable;
 uniform float vignette = 0.75;
 uniform float grain = 0.035;
-uniform float stipple = 0.35;
+uniform float stipple = 0.18;
 uniform float crush = 0.012;
 uniform float fade = 0.0;
 float h(vec2 p) { vec3 q = fract(vec3(p.xyx) * 0.1031); q += dot(q, q.yzx + 33.33); return fract((q.x + q.y) * q.z); }
@@ -14,7 +14,7 @@ void fragment() {
 	c *= 1.0 - vignette * smoothstep(0.22, 0.78, length(v) * 1.25);
 	float l = dot(c, vec3(0.3, 0.55, 0.15));
 	vec2 px = FRAGCOORD.xy;
-	vec2 cell = mat2(vec2(0.8, 0.6), vec2(-0.6, 0.8)) * px / 3.2;
+	vec2 cell = mat2(vec2(0.8, 0.6), vec2(-0.6, 0.8)) * px / max(2.6, 3.0 / SCREEN_PIXEL_SIZE.y / 1080.0);
 	float dotty = length(fract(cell) - 0.5);
 	float mid = smoothstep(0.015, 0.08, l) * smoothstep(0.55, 0.2, l);
 	c *= 1.0 + stipple * mid * (0.42 - dotty) * 1.4;

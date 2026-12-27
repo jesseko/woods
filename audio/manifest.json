@@ -1,0 +1,182 @@
+{
+ "bpm": 84,
+ "bars": 48,
+ "beats_per_bar": 4,
+ "samples": 6048000,
+ "seconds": 137.14285714285714,
+ "key": "D minor",
+ "chime_notes": "D F G A C",
+ "layers": {
+  "air": {
+   "file": "score/air.ogg",
+   "loudness_lufs": -26
+  },
+  "low": {
+   "file": "score/low.ogg",
+   "loudness_lufs": -24.5
+  },
+  "pulse": {
+   "file": "score/pulse.ogg",
+   "loudness_lufs": -26
+  },
+  "shaker_walk": {
+   "file": "score/shaker_walk.ogg",
+   "loudness_lufs": -33
+  },
+  "hub_drums": {
+   "file": "score/hub_drums.ogg",
+   "loudness_lufs": -23
+  },
+  "hub_theme": {
+   "file": "score/hub_theme.ogg",
+   "loudness_lufs": -23.5
+  },
+  "crossing_arps": {
+   "file": "score/crossing_arps.ogg",
+   "loudness_lufs": -23
+  },
+  "market_beat": {
+   "file": "score/market_beat.ogg",
+   "loudness_lufs": -23
+  },
+  "market_keys": {
+   "file": "score/market_keys.ogg",
+   "loudness_lufs": -23
+  },
+  "market_bass": {
+   "file": "score/market_bass.ogg",
+   "loudness_lufs": -23
+  },
+  "market_guitar": {
+   "file": "score/market_guitar.ogg",
+   "loudness_lufs": -27
+  },
+  "lotus_choir": {
+   "file": "score/lotus_choir.ogg",
+   "loudness_lufs": -22.5
+  },
+  "lotus_drum": {
+   "file": "score/lotus_drum.ogg",
+   "loudness_lufs": -23.5
+  },
+  "blossom_chords": {
+   "file": "score/blossom_chords.ogg",
+   "loudness_lufs": -23.5
+  },
+  "blossom_voice": {
+   "file": "score/blossom_voice.ogg",
+   "loudness_lufs": -24
+  },
+  "blossom_beat": {
+   "file": "score/blossom_beat.ogg",
+   "loudness_lufs": -22.5
+  },
+  "bloom_bells": {
+   "file": "score/bloom_bells.ogg",
+   "loudness_lufs": -24
+  },
+  "bloom_perc": {
+   "file": "score/bloom_perc.ogg",
+   "loudness_lufs": -24.5
+  },
+  "pond_glass": {
+   "file": "score/pond_glass.ogg",
+   "loudness_lufs": -24
+  },
+  "tree_piano": {
+   "file": "score/tree_piano.ogg",
+   "loudness_lufs": -21.5
+  },
+  "tree_strings": {
+   "file": "score/tree_strings.ogg",
+   "loudness_lufs": -25
+  },
+  "moon_drone": {
+   "file": "score/moon_drone.ogg",
+   "loudness_lufs": -25
+  },
+  "ball_musicbox": {
+   "file": "score/ball_musicbox.ogg",
+   "loudness_lufs": -23
+  }
+ },
+ "places_db": {
+  "path": {
+   "air": 0,
+   "low": -4,
+   "pulse": -3,
+   "shaker_walk": -3,
+   "crossing_arps": -14
+  },
+  "hub": {
+   "air": -1,
+   "low": 0,
+   "hub_drums": 0,
+   "hub_theme": 0,
+   "shaker_walk": -4,
+   "pulse": -8
+  },
+  "crossing": {
+   "air": -1,
+   "low": -3,
+   "crossing_arps": 0,
+   "pulse": -2,
+   "shaker_walk": -5,
+   "hub_theme": -15
+  },
+  "market": {
+   "air": -7,
+   "market_beat": 0,
+   "market_keys": 0,
+   "market_bass": 0,
+   "market_guitar": 0,
+   "shaker_walk": -3
+  },
+  "lotus": {
+   "air": -5,
+   "low": -3,
+   "lotus_choir": 0,
+   "lotus_drum": 0,
+   "hub_theme": -12
+  },
+  "blossom": {
+   "air": -6,
+   "low": -5,
+   "market_bass": -5,
+   "blossom_chords": 0,
+   "blossom_voice": 0,
+   "blossom_beat": 0
+  },
+  "bloom": {
+   "air": -6,
+   "low": -8,
+   "market_bass": -3,
+   "bloom_bells": 0,
+   "bloom_perc": 0,
+   "shaker_walk": -2,
+   "market_keys": -9
+  },
+  "pond": {
+   "air": -3,
+   "pond_glass": 0,
+   "moon_drone": -7,
+   "low": -9
+  },
+  "tree": {
+   "air": -5,
+   "low": -6,
+   "tree_piano": 0,
+   "tree_strings": 0
+  },
+  "moon": {
+   "moon_drone": 0,
+   "air": -12
+  },
+  "ball": {
+   "air": -5,
+   "low": -5,
+   "ball_musicbox": 0,
+   "tree_strings": -10
+  }
+ }
+}

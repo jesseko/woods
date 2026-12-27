@@ -66,9 +66,8 @@ func build() -> void:
 		add_child(slab)
 		blocks.append(slab)
 	# its reflection: the same blocks upside down under the surface, dimmer
-	var under := glass.duplicate() as ShaderMaterial
-	under.shader = under.shader.duplicate()
-	under.shader.code = under.shader.code.replace("cull_disabled;", "cull_disabled, depth_test_disabled;").replace("* through_mist(vp)", "* through_mist(vp) * 0.30")
+	var under := ShaderMaterial.new()
+	under.shader = preload("res://shaders/crystal_mirror.gdshader")
 	for block in blocks:
 		var twin := block.duplicate() as MeshInstance3D
 		twin.position.y = -0.56 - block.position.y

@@ -10,7 +10,7 @@ extends Resource
 @export_range(0.0, 1.0) var shadow_strength := 0.8
 @export_group("Mist")
 @export_range(0.0, 4.0) var mist := 1.0
-@export_range(0.0, 4.0) var mist_from_above := 2.2    ## extra when the camera looks down, since it sees less of the air
+@export_range(0.0, 4.0) var mist_from_above := 1.7    ## extra when the camera looks down, since it sees less of the air
 @export_range(0.0, 4.0) var mist_near_ground := 1.0
 @export_range(0.0, 4.0) var mist_high := 1.0
 @export_range(0.0, 1.0) var mist_wisps := 0.7
@@ -21,5 +21,5 @@ extends Resource
 @export_range(0.5, 2.0) var contrast := 1.0
 @export_range(0.0, 1.5) var dark_border := 0.75
 @export_range(0.0, 0.2) var grain := 0.035
-@export_range(0.0, 1.0) var stipple := 0.35
+@export_range(0.0, 1.0) var stipple := 0.18
 @export_range(0.0, 3.0) var sparks := 1.0
