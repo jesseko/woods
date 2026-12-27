@@ -1,0 +1,89 @@
+{
+ "frames": 64,
+ "clips": [
+  {
+   "name": "idle",
+   "seconds": 6.4
+  },
+  {
+   "name": "walk",
+   "seconds": 1.1
+  },
+  {
+   "name": "run",
+   "seconds": 0.66
+  },
+  {
+   "name": "talk",
+   "seconds": 5.2
+  },
+  {
+   "name": "listen",
+   "seconds": 6.8
+  },
+  {
+   "name": "raise",
+   "seconds": 4.6
+  },
+  {
+   "name": "clap",
+   "seconds": 1.9
+  },
+  {
+   "name": "candle",
+   "seconds": 7.4
+  },
+  {
+   "name": "sit",
+   "seconds": 8.2
+  },
+  {
+   "name": "sit_talk",
+   "seconds": 5.6
+  },
+  {
+   "name": "meditate",
+   "seconds": 13.0
+  },
+  {
+   "name": "bench",
+   "seconds": 7.0
+  },
+  {
+   "name": "lie",
+   "seconds": 9.0
+  },
+  {
+   "name": "bow",
+   "seconds": 9.5
+  },
+  {
+   "name": "lead",
+   "seconds": 2.14
+  },
+  {
+   "name": "follow",
+   "seconds": 2.14
+  },
+  {
+   "name": "swirl",
+   "seconds": 5.72
+  },
+  {
+   "name": "groove",
+   "seconds": 1.43
+  },
+  {
+   "name": "work",
+   "seconds": 4.2
+  },
+  {
+   "name": "swim",
+   "seconds": 2.6
+  },
+  {
+   "name": "glance",
+   "seconds": 2.4
+  }
+ ]
+}

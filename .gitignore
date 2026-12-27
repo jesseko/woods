@@ -1,0 +1,8 @@
+.godot/
+.DS_Store
+/build/
+*.ipa
+*.apk
+*.aab
+export_credentials.cfg
+__pycache__/
