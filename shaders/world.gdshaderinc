@@ -14,6 +14,7 @@ global uniform vec4 ripple;        // x, z, radius, strength: a wave of raised a
 global uniform vec3 ambient_light;
 global uniform float light_gain;
 global uniform float mist_thickness;
+global uniform float under_top;    // below 0 while we are under the lake: the height of the water's roof
 global uniform vec4 open_view;     // how near the camera leaves (x to y) and trunks (z to w) melt away, metres
 
 vec2 map_uv(vec2 xz) { return xz / world_size + 0.5; }

@@ -32,7 +32,7 @@ vec3 ring_of_petals(vec2 p, float count, float r0, float r1, float wide, float s
 	float px2 = clamp(fwidth(along), 0.0, 1.0);
 	line *= mix(smoothstep(0.5, 0.2, abs(fract(along) - 0.5)), 0.6, px2);
 	float breathe = 0.65 + 0.35 * sin(world_clock * 0.6 + h * 30.0) + pulse * 0.5;
-	return c * (0.07 + 1.9 * line * (0.25 + 0.9 * (1.0 - level)) + 0.8 * exp(-level * 4.0) + 0.25 * smoothstep(0.93, 0.99, e)) * breathe;
+	return c * (0.03 + 1.9 * line * (0.25 + 0.9 * (1.0 - level)) + 0.8 * exp(-level * 4.0) + 0.25 * smoothstep(0.93, 0.99, e)) * breathe;
 }
 
 void fragment() {

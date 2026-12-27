@@ -10,6 +10,7 @@ var _place := ""
 var _show := 0.0
 var _note_show := 0.0
 var _help_show := 14.0
+var _close := false
 
 
 func setup(w: World, rig: CameraRig) -> void:
@@ -49,11 +50,17 @@ func _unhandled_input(event: InputEvent) -> void:
 
 func _process(dt: float) -> void:
 	if world.here:
-		var gap: float = world.focus.global_position.distance_to(Vector3(world.here.center.x, world.focus.global_position.y, world.here.center.y)) - world.here.radius
+		if world.focus.under and _place != "under":
+			say("Space: back up")
+		var gap: float = 0.0 - 1.0 if world.focus.under else world.focus.global_position.distance_to(Vector3(world.here.center.x, world.focus.global_position.y, world.here.center.y)) - world.here.radius
 		if gap < 0.0 and world.here.id != _place:
 			_place = world.here.id
 			_title.text = world.here.title
 			_show = 5.0
+	var close: bool = world.focus.at_well()
+	if close and not _close:
+		say("Space: dive into the Star Well")
+	_close = close
 	_show -= dt
 	_note_show -= dt
 	_help_show -= dt

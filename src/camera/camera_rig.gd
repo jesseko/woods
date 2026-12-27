@@ -84,7 +84,7 @@ func _process(dt: float) -> void:
 		# keys are read the way the screen shows them
 		var f := Vector2(-sin(turn), -cos(turn))
 		var r := Vector2(-f.y, f.x)
-		if mode == BEHIND:
+		if mode == BEHIND or hero.under:
 			turn -= stick.x * dt * 1.9 * (1.0 if stick.y <= 0.1 else -0.6)
 			f = Vector2(-sin(turn), -cos(turn))
 			r = Vector2(-f.y, f.x)
@@ -101,6 +101,9 @@ func _process(dt: float) -> void:
 			var away := wrapf(hero.yaw + PI - turn, -PI, PI)
 			if absf(away) < 2.7:  # walking toward the camera doesn't whip it round
 				turn += away * (1.0 - exp(-dt * eager))
+	if hero.under:
+		_float(dt)
+		return
 	var above := mode != BEHIND
 	var k := 1.0 - exp(-dt * t.ease * 0.6)
 	_mix = lerpf(_mix, 1.0 if above else 0.0, k)
@@ -111,6 +114,25 @@ func _process(dt: float) -> void:
 	_at = _at.lerp(hero.global_position + ahead + Vector3(0, lerpf(1.35, 1.0, _mix), 0), 1.0 - exp(-dt * t.ease))
 	var up_screen := Vector3(-sin(turn), 0, -cos(turn)) * t.above_lead * _mix * minf(zoom, 1.2)  # leave more of the view ahead than behind
 	aim(_at + up_screen, turn, tilt, distance, lens)
+
+
+## Under the lake we hang below and behind, looking up at the light.
+func _float(dt: float) -> void:
+	var k := 1.0 - exp(-dt * 1.6)
+	if hero.speed > 0.3 and _mouse_rest <= 0.0:
+		var away := wrapf(hero.yaw + PI - turn, -PI, PI)
+		if absf(away) < 2.7:
+			turn += away * (1.0 - exp(-dt * 0.7))
+	_at = _at.lerp(hero.global_position + Vector3(0, 0.9, 0), 1.0 - exp(-dt * 3.0))
+	distance = lerpf(distance, 7.5 * zoom, k)
+	tilt = lerpf(tilt, -0.62 + look_up * 0.6, k)
+	lens = lerpf(lens, 66.0, k)
+	var out := Vector3(sin(turn) * cos(tilt), sin(tilt), cos(turn) * cos(tilt))
+	camera.global_position = _at + out * distance
+	camera.look_at(_at)
+	camera.fov = lens
+	RenderingServer.global_shader_parameter_set("open_view", Vector4(0.5, 1.0, 0.2, 0.4))
+	world.look.from_above = 0.0
 
 
 func aim(at: Vector3, about: float, down: float, far: float, wide: float) -> void:

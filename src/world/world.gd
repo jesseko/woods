@@ -59,6 +59,11 @@ func _ready() -> void:
 	for id: String in places:
 		places[id].build()
 		places[id].finish()
+	under = preload("res://src/world/places/under.gd").new()
+	add_child(under)
+	under.start(self)
+	under.build()
+	under.finish()
 	_light_roads()
 	_plant_forest()
 	add_child(forest)
@@ -78,6 +83,7 @@ func _ready() -> void:
 		if m.shader.resource_path.ends_with("person.gdshader"):
 			if not look.people.has(m): look.people.append(m)
 		elif not look.shadows.has(m): look.shadows.append(m)
+	under.visible = false
 	lights.publish()
 	add_child(crowd)
 	crowd.setup(self)
@@ -94,6 +100,7 @@ func _make_materials() -> void:
 	materials.trunk.set_shader_parameter("reach", 7.0)
 	materials.blossom.set_shader_parameter("glow", 0.12)
 	materials.blossom.set_shader_parameter("tall", false)
+	materials.blossom.set_shader_parameter("plump", 1.55)
 	materials.shadow = People.shadow_material()
 	look.shadows.append(materials.shadow)
 
@@ -149,7 +156,7 @@ func _plant_forest() -> void:
 		var cell := Vector2i((p / 3.2).floor())
 		if taken.has(cell):
 			continue
-		var room := 999.0
+		var room := p.distance_to(under.center) - 30.0
 		for id: String in places:
 			room = minf(room, p.distance_to(places[id].center) - places[id].radius)
 		for path in paths:
@@ -167,7 +174,9 @@ func _plant_forest() -> void:
 
 ## The air, the faint night light and the strength of colour glide toward those of the place you are in.
 func settle(p: Vector2, amount := 1.0) -> Place:
-	var here := nearest_place(p)
+	var below := focus and focus.global_position.y < -20.0
+	var here := under if below else nearest_place(p)
+	RenderingServer.global_shader_parameter_set("under_top", -40.0 if below else 0.0)
 	var gap := maxf(p.distance_to(here.center) - here.radius, 0.0)
 	var inside := 1.0 - smoothstep(4.0, 34.0, gap)
 	look.air = look.air.lerp(NIGHT_AIR.lerp(here.air, inside), amount)
@@ -177,11 +186,20 @@ func settle(p: Vector2, amount := 1.0) -> Place:
 	return here
 
 
+## While you swim, the land above is put away, so that nothing shines through the water's roof.
+func show_land(on: bool) -> void:
+	for node in get_children():
+		if node is Node3D and node != look and node != under:
+			node.visible = on
+	under.visible = not on
+
+
 ## Arms go up in a ring that runs outward from p.
 func send_ripple(p: Vector2, strength: float, reach: float) -> void:
 	_ripple = [p, 0.0, strength, reach]
 
 var _ripple: Array = []
+var under: Place
 var focus: Node3D     ## whom the world is being looked at through
 var here: Place
 
@@ -190,6 +208,8 @@ func _process(dt: float) -> void:
 	if focus:
 		var p := Vector2(focus.global_position.x, focus.global_position.z)
 		here = settle(p, 1.0 - exp(-dt * 0.9))
+		if here == under:
+			under.live(dt, 1.0)
 		for id: String in places:
 			var away: float = p.distance_to(places[id].center) - places[id].radius
 			if away < 40.0:

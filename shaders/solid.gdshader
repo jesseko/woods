@@ -8,7 +8,17 @@ uniform float reach = 5.0;          // how high ground light climbs
 varying vec3 w;
 varying vec3 n;
 varying float v_glow;
+varying flat float v_hide;
 void vertex() {
+	// a trunk that stands between the camera and the player goes away altogether, not just the middle of it
+	v_hide = 0.0;
+	if (melt_near) {
+		vec3 cam = (INV_VIEW_MATRIX * vec4(0.0, 0.0, 0.0, 1.0)).xyz;
+		vec2 to = hero.xz - cam.xz;
+		vec2 at = MODEL_MATRIX[3].xz - cam.xz;
+		float t = dot(at, to) / max(dot(to, to), 0.01);
+		v_hide = (1.0 - smoothstep(1.4, 2.2, distance(at, to * t))) * step(-0.05, t) * step(t, 0.97);
+	}
 	w = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
 	n = normalize((MODEL_MATRIX * vec4(NORMAL, 0.0)).xyz);
 	v_glow = UV2.x;
@@ -21,7 +31,8 @@ void fragment() {
 		float open = smoothstep(1.3, 1.7, distance(w, eye + to * t) / mix(0.35, 1.0, t)) ;
 		open = max(open, smoothstep(0.90, 0.98, t));
 		open *= smoothstep(open_view.z, open_view.w, distance(w, eye));
-		if (hash2(FRAGCOORD.xy) > mix(0.0, 1.0, open)) { discard; }
+		open *= 1.0 - v_hide * 0.94;
+		if (hash2(FRAGCOORD.xy) > open) { discard; }
 	}
 	vec3 nn = normalize(n);
 	if (dot(nn, eye - w) < 0.0) { nn = -nn; }

@@ -29,6 +29,7 @@ func _ready() -> void:
 	add_child(hud)
 	hud.setup(world, rig)
 	process_priority = -10
+	hero.dived.connect(dive)
 	if Film.wanted():
 		var film := Film.new()
 		add_child(film)
@@ -52,8 +53,44 @@ func _unhandled_input(event: InputEvent) -> void:
 			get_tree().quit()
 
 
+## Into the Star Well, and back out of it, through a moment of dark.
+func dive() -> void:
+	if _diving:
+		return
+	_diving = true
+	var dark := create_tween()
+	dark.tween_method(func(v: float) -> void: world.look.lens.set_shader_parameter("fade", v), 0.0, 1.0, 0.5)
+	await dark.finished
+	if hero.under:
+		hero.under = false
+		var tree: Place = world.places.tree
+		var out: Vector2 = tree.center + tree.WELL + Vector2(1, 0.8).normalized() * (tree.WELL_R + 2.0)
+		hero.place_at(out)
+		rig.set_mode(rig.mode, true)
+	else:
+		hero.under = true
+		hero.global_position = Vector3(world.under.center.x, world.under.TOP - 5.0, world.under.center.y) - Vector3(world.under.RIVER.x, 0, world.under.RIVER.y) * 9.0
+		hero.velocity = Vector3.ZERO
+		hero.yaw = atan2(world.under.RIVER.x, world.under.RIVER.y)
+		hero._knots.clear()
+		rig.turn = hero.yaw + PI
+		rig.tilt = -0.62
+		rig.distance = 7.5
+		rig._at = hero.global_position
+	world.show_land(not hero.under)
+	world.settle(Vector2(hero.global_position.x, hero.global_position.z), 1.0)
+	var light := create_tween()
+	light.tween_method(func(v: float) -> void: world.look.lens.set_shader_parameter("fade", v), 1.0, 0.0, 0.9)
+	_diving = false
+
+var _diving := false
+
+
 ## Set down at the edge of a place, facing in.
 func go_to(id: String) -> void:
+	if hero.under:
+		hero.under = false
+		world.show_land(true)
 	var place: Place = world.places[id]
 	var way: PackedVector2Array = world.links[id][0][1]
 	hero.place_at(way[0])

@@ -26,6 +26,7 @@ const SCENES := {
 	"ball": ["ball", 9.0, 0, Vector2(10, 4), [Vector2(3, 4), Vector2(-3, 6), Vector2(-8, 8)], false, Vector2.ZERO, 1.05, 0.8],
 	"ball_low": ["ball", 8.0, 2, Vector2(12, -14), [Vector2(9, -5), Vector2(1, 3)], false, Vector2.ZERO, 1.0, 1.0],
 }
+const DIVE := "under"
 const ORDER := "crossing,hub,market,market_low,lotus,blossom_low,bloom,moon,ball_low,ball,pond,tree,well"
 
 var main: Node
@@ -53,6 +54,23 @@ func run(m: Node) -> void:
 	var rig: CameraRig = main.rig
 	hero.auto = true
 	for name in list.split(","):
+		if name == DIVE:
+			main.dive()
+			await get_tree().create_timer(0.6).timeout
+			var u := 0.0
+			var stop: float = float(option("seconds")) if option("seconds") != "" else 10.0
+			while u < stop:
+				u += get_process_delta_time()
+				hero.steer = Vector2(main.world.under.RIVER).rotated(0.25 * sin(u * 0.5)) * 0.8
+				main.world.look.lens.set_shader_parameter("fade", 0.0 if grab.size() == 2 else 1.0 - smoothstep(0.0, 0.7, u) * smoothstep(stop, stop - 0.6, u))
+				await get_tree().process_frame
+				if grab.size() == 2 and u >= float(grab[1]):
+					await RenderingServer.frame_post_draw
+					get_viewport().get_texture().get_image().save_png(grab[0].replace("%", name))
+					break
+			hero.under = false
+			main.world.show_land(true)
+			continue
 		var s: Array = SCENES[name]
 		var place: Place = main.world.places[s[0]]
 		var points: Array = s[4]

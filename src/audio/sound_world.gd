@@ -113,12 +113,13 @@ func _process(dt: float) -> void:
 	AudioServer.set_bus_volume_db(AudioServer.get_bus_index("Music"), tuning.music)
 	AudioServer.set_bus_volume_db(AudioServer.get_bus_index("World"), tuning.world_sounds)
 	var p := Vector2(hero.global_position.x, hero.global_position.z)
+	var below := hero.under
 	# how much each place counts here
 	var share := {}
 	var total := 0.0
 	for id: String in world.places:
 		var pl: Place = world.places[id]
-		var w := 1.0 - smoothstep(-6.0, 30.0, p.distance_to(pl.center) - pl.radius)
+		var w := 0.0 if below else 1.0 - smoothstep(-6.0, 30.0, p.distance_to(pl.center) - pl.radius)
 		share[id] = w
 		total += w
 	var rate := 1.0 - exp(-dt * 3.0 / tuning.blend_seconds)
@@ -130,7 +131,9 @@ func _process(dt: float) -> void:
 			if share[id] > 0.0 and mix.has(name):
 				amount += db_to_linear(float(mix[name])) * share[id]
 		amount /= maxf(total, 1.0)
-		if total < 1.0 and manifest.places_db.path.has(name):  # out between places
+		if below:
+			amount = db_to_linear(float({"air": -2, "tree_strings": 0, "moon_drone": -3, "pond_glass": -4, "tree_piano": -9}.get(name, SILENT)))
+		elif total < 1.0 and manifest.places_db.path.has(name):  # out between places
 			amount += db_to_linear(float(manifest.places_db.path[name])) * (1.0 - total)
 		if name in ["air", "low"]:
 			amount = maxf(amount, 0.35)
@@ -163,7 +166,7 @@ func _far(from: Vector2, to: Vector2, reach: float) -> float:
 func _ambience(dt: float, p: Vector2, share: Dictionary) -> void:
 	var many := clampf(world.crowd.near_count(p, 16.0) / 45.0, 0.0, 1.0)
 	var calm: float = maxf(maxf(share.hub, share.crossing), maxf(maxf(share.lotus, share.blossom), share.bloom))
-	_loop("wind_pines", -4.0, dt)
+	_loop("wind_pines", SILENT if hero.under else -4.0, dt)
 	_loop("snow_ticks", -4.0, dt)
 	_loop("crowd_calm", linear_to_db(maxf(calm * lerpf(0.25, 0.7, many) + 0.12 * many, 0.001)), dt)
 	_loop("crowd_market", -4.0 + linear_to_db(maxf(share.market, 0.001)), dt)
@@ -171,7 +174,7 @@ func _ambience(dt: float, p: Vector2, share: Dictionary) -> void:
 	_loop("crowd_hum", -11.0 + linear_to_db(maxf(maxf(share.tree * 0.7, share.lotus), 0.001)), dt)
 	var well: Vector2 = world.places.tree.center + Vector2(17, 13)
 	_loop("water", -4.0 + maxf(_far(p, world.places.pond.center, 34.0), _far(p, world.places.tree.center, 26.0) - 4.0), dt)
-	_loop("underwater", -8.0 + _far(p, well, 16.0), dt)
+	_loop("underwater", -2.0 if hero.under else -8.0 + _far(p, well, 16.0), dt)
 	_loop("fire", -5.0 + _far(p, world.places.hub.center, 22.0), dt)
 	_loop("light_threads", -6.0 + linear_to_db(maxf(maxf(share.ball, share.blossom * 0.6), 0.001)), dt)
 	_loop("machine_hum", -7.0 + _far(p, world.places.market.center + Vector2(-4, -5), 24.0), dt)

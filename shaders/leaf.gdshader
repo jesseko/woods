@@ -3,6 +3,7 @@ render_mode unshaded, fog_disabled, cull_disabled;
 // Leaves and blossom as separate dots. COLOR = tint, UV2 = size and how near the outside of the crown.
 #include "world.gdshaderinc"
 uniform vec3 colour = vec3(1.0);     // multiplies the dots: white for a dark pine, pink for blossom
+uniform float plump = 1.0;           // size of the dots
 uniform float glow = 0.0;            // blossom gives off a little of its own light
 uniform bool melt_near = true;
 uniform bool tall = true;            // pines also open up overhead; blossom only where it hides you
@@ -14,8 +15,8 @@ void vertex() {
 	vec3 root = MODEL_MATRIX[3].xyz;
 	o.xz += vec2(sin(world_clock * 0.7 + root.x + o.y * 0.4), cos(world_clock * 0.6 + root.z)) * 0.035 * clamp((o.y - root.y) * 0.25, 0.0, 1.5);
 	vec3 view = (VIEW_MATRIX * vec4(o, 1.0)).xyz;
-	float px = -view.z / (PROJECTION_MATRIX[1][1] * VIEWPORT_SIZE.y * 0.5);
-	float real = clamp(UV2.x * length(MODEL_MATRIX[0].xyz), px * 0.75, max(px * 7.0, 0.02));
+	float px = -view.z / (abs(PROJECTION_MATRIX[1][1]) * VIEWPORT_SIZE.y * 0.5);
+	float real = clamp(UV2.x * plump * length(MODEL_MATRIX[0].xyz), px * 0.85 * plump, max(px * 7.0, 0.02));
 	view.xy += UV * real;
 	VERTEX = view;
 	POSITION = PROJECTION_MATRIX * vec4(view, 1.0);

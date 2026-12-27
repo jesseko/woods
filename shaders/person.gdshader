@@ -133,7 +133,7 @@ void fragment() {
 	if (part == 0) { c = mix(c, c * vec3(0.42, 0.36, 0.33), step(0.45, fract(v_data.a * 57.3))); }
 
 	vec3 to_eye = normalize((INV_VIEW_MATRIX * vec4(0.0, 0.0, 0.0, 1.0)).xyz - v_world);
-	vec3 l = normalize(vec3(v_dir.x, 0.42, v_dir.y));
+	vec3 l = normalize(vec3(v_dir.x, under_top < 0.0 ? 2.5 : 0.42, v_dir.y));
 	float wrap = clamp(dot(n, l) * 0.62 + 0.38, 0.0, 1.0);
 	wrap *= wrap;
 	float edge = pow(1.0 - clamp(dot(n, to_eye), 0.0, 1.0), 2.5);

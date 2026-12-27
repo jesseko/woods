@@ -101,7 +101,7 @@ void vertex() {
 	vec3 world = (MODEL_MATRIX * vec4(p, 1.0)).xyz;
 	vec3 view = (VIEW_MATRIX * vec4(world, 1.0)).xyz;
 	// never smaller than a pixel or so: shrink the brightness and not the point
-	float px = -view.z / (PROJECTION_MATRIX[1][1] * VIEWPORT_SIZE.y * 0.5);
+	float px = -view.z / (abs(PROJECTION_MATRIX[1][1]) * VIEWPORT_SIZE.y * 0.5);
 	float want = size * size_gain;
 	float real = max(want, px * 0.85);
 	b *= clamp(want / real, 0.12, 1.0);

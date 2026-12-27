@@ -12,7 +12,7 @@ void vertex() {
 	if (k.y > 1.5 && k.y < 2.5) { f = 0.75 + 0.25 * sin(world_clock * 0.8 + k.z * 40.0); }
 	if (k.y > 2.5) { f = 0.6 + 0.6 * pulse; }
 	vec3 view = (VIEW_MATRIX * vec4(o, 1.0)).xyz;
-	float px = -view.z / (PROJECTION_MATRIX[1][1] * VIEWPORT_SIZE.y * 0.5);
+	float px = -view.z / (abs(PROJECTION_MATRIX[1][1]) * VIEWPORT_SIZE.y * 0.5);
 	float real = max(k.x, px * 1.5);
 	view.xy += (UV * 2.0 - 1.0) * real;
 	view.z += 0.12;

@@ -28,9 +28,9 @@ void fragment() {
 		cut = smoothstep(0.05 - px, 0.05 + px, cut) * (1.0 - edge) * smoothstep(0.02, 0.05, q.x) * smoothstep(0.04, 0.1, q.y);
 		float heart = exp(-dot(q - vec2(0.0, 0.42), q - vec2(0.0, 0.42)) * 3.0);
 		// from inside, the petal is a lit screen; from outside, black iron with thin light in the cuts
-		bool inside = FRONT_FACING;
-		vec3 line_light = glow_colour * glow * cut * (inside ? 0.45 + 1.9 * heart : 0.05 + 0.75 * heart * heart);
-		vec3 wash = glow_colour * glow * (inside ? 0.10 + 0.55 * heart : 0.004);
+		bool inside = !FRONT_FACING;
+		vec3 line_light = glow_colour * glow * cut * (inside ? 0.30 + 2.6 * heart : 0.06 + 0.9 * heart * heart);
+		vec3 wash = glow_colour * glow * (inside ? 0.04 + 0.34 * heart : 0.004);
 		col = COLOR.rgb * (ambient_light + lit) + line_light + wash;
 		col += glow_colour * edge * (inside ? 0.30 : 0.10);
 	} else {

@@ -84,3 +84,7 @@ open_view={
 "type": "vec4",
 "value": Vector4(40, 56, 24, 40)
 }
+under_top={
+"type": "float",
+"value": 0.0
+}

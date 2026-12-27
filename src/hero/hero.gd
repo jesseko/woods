@@ -18,6 +18,9 @@ var sitting := false
 var dancing := false
 var steer := Vector2.ZERO   ## set by the camera rig: where the keys point, in world directions
 var wants_run := false
+signal dived
+var under := false          ## swimming beneath the lake
+var _deep := 5.0
 var auto := false           ## a film or a test is driving
 
 var _clip := IDLE
@@ -72,13 +75,44 @@ func _unhandled_input(event: InputEvent) -> void:
 	elif event.is_action_pressed("dance"):
 		dancing = not dancing
 		sitting = false
+	elif event.is_action_pressed("hop") and (under or at_well()):
+		dived.emit()
 	elif event.is_action_pressed("hop") and _hop <= 0.0 and not sitting:
 		_fall = 4.1
 		_hop = 0.001
 
 
+## Close enough to the edge of the Star Well to dive in.
+func at_well() -> bool:
+	var tree: Place = world.places.tree
+	return not under and Vector2(global_position.x, global_position.z).distance_to(tree.center + tree.WELL) < tree.WELL_R + 2.4
+
+
+func _swim(dt: float) -> void:
+	var u := world.under
+	var want := steer.limit_length(1.0)
+	velocity = velocity.lerp(Vector3(want.x, 0, want.y) * (2.6 if wants_run else 1.5), 1.0 - exp(-dt * 1.8))
+	var p := Vector2(global_position.x + velocity.x * dt, global_position.z + velocity.z * dt) - u.center
+	p = p.limit_length(21.0) + u.center
+	speed = Vector2(velocity.x, velocity.z).length()
+	var t := world.look.clock
+	global_position = Vector3(p.x, u.TOP - _deep + 0.25 * sin(t * 0.7), p.y)
+	if speed > 0.15:
+		yaw += wrapf(atan2(velocity.x, velocity.z) - yaw, -PI, PI) * (1.0 - exp(-dt * 2.5))
+	_body.rotation = Vector3(-0.22 + 0.08 * sin(t * 0.7), yaw, 0.10 * sin(t * 0.5))
+	_skin.set_shader_parameter("solo_custom", Vector4(19, 0, 19, 1))
+	_glow.position = Vector3(sin(yaw), 0.35, cos(yaw)) * 1.05
+	_cloth(dt)
+	RenderingServer.global_shader_parameter_set("hero", Vector4(global_position.x, global_position.y, global_position.z, 0))
+	world.lights.carry(p, 4.0, Color(1.0, 0.60, 0.32), 0.3, 0.05)
+
+
 func _process(dt: float) -> void:
 	dt = minf(dt, 0.1)
+	_shadow.visible = not under
+	if under:
+		_swim(dt)
+		return
 	var land := world.land
 	var want := steer.limit_length(1.0)
 	if want.length() > 0.15:
@@ -112,7 +146,7 @@ func _process(dt: float) -> void:
 	speed = Vector2(velocity.x, velocity.z).length()
 	if speed > 0.25:
 		yaw += wrapf(atan2(velocity.x, velocity.z) - yaw, -PI, PI) * (1.0 - exp(-dt * tuning.turning))
-	_body.rotation.y = yaw
+	_body.rotation = Vector3(0, yaw, 0)
 	holding = move_toward(holding, 1.0 if (Input.is_action_pressed("light") or auto_light) else 0.0, dt * 3.0)
 	_animate(dt)
 	_cloth(dt)
@@ -169,7 +203,7 @@ func _animate(dt: float) -> void:
 ## The scarf: a dozen knots on a string that lag behind.
 func _cloth(dt: float) -> void:
 	var back := Vector3(-sin(yaw), 0, -cos(yaw))
-	var root := global_position + Vector3(0, 1.43 - (0.80 if sitting else 0.0) - 0.02 * speed, 0) + back * 0.09
+	var root := global_position + Vector3(0, 0.08, 0) - back * 0.45 if under else global_position + Vector3(0, 1.43 - (0.80 if sitting else 0.0) - 0.02 * speed, 0) + back * 0.09
 	if _knots.size() != 11:
 		_knots.clear()
 		for k in 11:
@@ -178,10 +212,11 @@ func _cloth(dt: float) -> void:
 	var t := world.look.clock
 	for k in range(1, 11):
 		var wind := Vector3(sin(t * 1.3 + k * 0.6), 0.25 * sin(t * 2.1 + k), cos(t * 1.1 + k * 0.5)) * (0.25 + speed * 0.10)
-		_knots[k] += (Vector3(0, -2.2, 0) + wind + back * 0.4) * dt
+		_knots[k] += ((Vector3(0, -2.2, 0) if not under else Vector3(0, 0.12, 0) + back * 0.5) + wind + back * 0.4) * dt
 		var d := _knots[k] - _knots[k - 1]
 		_knots[k] = _knots[k - 1] + d.normalized() * 0.125
-		_knots[k].y = maxf(_knots[k].y, global_position.y + 0.06)
+		if not under:
+			_knots[k].y = maxf(_knots[k].y, global_position.y + 0.06)
 	var im: ImmediateMesh = _scarf.mesh
 	im.clear_surfaces()
 	im.surface_begin(Mesh.PRIMITIVE_TRIANGLE_STRIP)

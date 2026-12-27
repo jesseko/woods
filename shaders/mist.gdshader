@@ -25,14 +25,34 @@ void fragment() {
 	float len = length(ray);
 	ray /= len;
 	len = min(len, 260.0);
+	vec3 sum = vec3(0.0);
+	float clear = 1.0;
+	if (under_top < 0.0) {
+		// under water: light falls from the roof in slanting shafts and dies away with depth
+		len = min(len, 70.0);
+		float j = fract(52.9829189 * fract(dot(FRAGCOORD.xy, vec2(0.06711056, 0.00583715))));
+		vec3 s = vec3(0.0);
+		float c = 1.0;
+		float dt = len / float(steps);
+		for (int i = 0; i < steps; i++) {
+			vec3 p = eye + ray * (float(i) + j) * dt;
+			float d = under_top - p.y;
+			vec2 q = p.xz + vec2(0.22, -0.30) * max(d, 0.0);
+			float shaft = smoothstep(0.35, 0.75, textureLod(noise_map, q * 0.045 + world_clock * 0.004, 0.0).r);
+			vec3 g = d > -1.0 ? glow_at(q) * exp(-max(d, 0.0) / 7.0) * (0.25 + 1.5 * shaft) * 0.55 + vec3(0.010, 0.026, 0.030) * exp(-max(d, 0.0) / 12.0) : light_at(p.xz) * 0.35;
+			float t = exp(-0.035 * dt);
+			s += c * g * (1.0 - t);
+			c *= t;
+		}
+		sum = s;
+		clear = c;
+	} else {
 	// skip the clear air above the mist
 	float start = 0.0;
 	float top = high_height * 2.6;
 	if (eye.y > top) { start = ray.y < -0.001 ? (top - eye.y) / ray.y : len; }
 	float span = max(len - start, 0.0);
 	float jitter = fract(52.9829189 * fract(dot(FRAGCOORD.xy, vec2(0.06711056, 0.00583715))));
-	vec3 sum = vec3(0.0);
-	float clear = 1.0;
 	float prev = 0.0;
 	for (int i = 0; i < steps; i++) {
 		float u = (float(i) + jitter) / float(steps);
@@ -53,6 +73,7 @@ void fragment() {
 		float t = exp(-thick * dt);
 		sum += clear * glow * (1.0 - t);
 		clear *= t;
+	}
 	}
 	ALBEDO = sum;
 	ALPHA = 1.0 - clear;
