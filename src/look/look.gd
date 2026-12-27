@@ -16,6 +16,7 @@ var air := Color(0.05, 0.08, 0.11)
 var air_amount := 1.0
 var ambient := Color(0.13, 0.155, 0.19)
 var place_saturation := 1.0
+var from_above := 0.0  ## 1 with the camera high up, 0 behind the shoulder
 
 
 func _ready() -> void:
@@ -82,7 +83,8 @@ func _process(dt: float) -> void:
 	RenderingServer.global_shader_parameter_set("world_clock", clock)
 	RenderingServer.global_shader_parameter_set("pulse", beat)
 	RenderingServer.global_shader_parameter_set("light_gain", t.lamp_strength)
-	RenderingServer.global_shader_parameter_set("mist_thickness", 0.012 * t.mist)
+	RenderingServer.global_shader_parameter_set("mist_thickness", 0.012 * t.mist * lerpf(1.0, t.mist_from_above, from_above))
+	mist.set_shader_parameter("low_thick", lerpf(0.9, 2.6, from_above))
 	var a := ambient.srgb_to_linear() * t.night_light
 	RenderingServer.global_shader_parameter_set("ambient_light", Vector3(a.r, a.g, a.b))
 	mist.set_shader_parameter("low_light", 0.5 * t.mist_near_ground)

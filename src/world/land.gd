@@ -40,7 +40,7 @@ func roll(flats: Array[Vector3], height: float) -> void:
 				if d < f.z * 1.6:
 					up = minf(up, smoothstep(f.z, f.z * 1.6, d))
 			var rim := smoothstep(118.0, 156.0, Vector2(x, z).length())
-			var h := (img.get_pixel(i, j).r - 0.5) * 2.0 * height * up + rim * rim * 9.0
+			var h := (img.get_pixel(i, j).r - 0.5) * 2.0 * height * up + rim * rim * 9.0 * up
 			base[j * CELLS + i] = h
 			floor_y[j * CELLS + i] = h
 

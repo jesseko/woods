@@ -30,7 +30,7 @@ void vertex() {
 		float t = clamp(dot(o - eye, to) / dot(to, to), 0.0, 1.0);
 		keep = mix(0.05, 1.0, max(smoothstep(2.0, 7.0, distance(o, eye + to * t)), smoothstep(0.92, 1.0, t)));
 		keep *= smoothstep(open_view.x, open_view.y, length(view));
-		if (hash1(float(VERTEX_ID / 4)) > keep) { POSITION = vec4(0.0, 0.0, -10.0, 1.0); }
+		if (keep < 0.01 || hash1(float(VERTEX_ID / 4)) > keep) { POSITION = vec4(0.0, 0.0, -10.0, 1.0); }
 	}
 }
 void fragment() {

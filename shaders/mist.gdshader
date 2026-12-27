@@ -7,6 +7,7 @@ uniform int steps = 18;
 uniform float low_height = 2.2;    // the bright layer that lies on the ground
 uniform float high_height = 15.0;  // the thin layer among the trunks
 uniform float low_light = 0.5;
+uniform float low_thick = 0.9;
 uniform float high_light = 1.0;
 uniform float wisps = 0.7;
 uniform vec3 far_colour : source_color = vec3(0.05, 0.08, 0.11);
@@ -45,7 +46,7 @@ void fragment() {
 		float w = mix(1.0, textureLod(noise_map, q, 0.0).r * 2.0, wisps);
 		float lo = exp(-h / low_height);
 		float hi = exp(-h / high_height);
-		float thick = mist_thickness * (hi * 0.7 + lo * 0.9) * w;
+		float thick = mist_thickness * (hi * 0.7 + lo * low_thick) * w;
 		vec3 glow = light_at(p.xz) * lo * low_light + glow_at(p.xz) * hi * high_light + far_colour * hi * far_mist;
 		float t = exp(-thick * dt);
 		sum += clear * glow * (1.0 - t);

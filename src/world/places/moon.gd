@@ -21,8 +21,8 @@ func lay() -> void:
 
 func build() -> void:
 	var k := kit()
-	lights.lamp(center + Vector2(-3, 3), 19.0, WHITE, 1.7, LightField.BREATHE, 0.5, 22.0)
-	lights.lamp(center + Vector2(9, 10), 9.0, WHITE, 1.9, LightField.BREATHE, 0.25, 12.0)
+	lights.lamp(center + Vector2(-3, 3), 19.0, WHITE, 2.6, LightField.BREATHE, 0.5, 22.0)
+	lights.lamp(center + Vector2(9, 10), 9.0, WHITE, 2.6, LightField.BREATHE, 0.25, 12.0)
 	lights.lamp(center + Vector2(-13, -6), 8.0, WHITE, 1.0, LightField.BREATHE, 0.25, 12.0)
 	var globes: Array[Vector4] = [Vector4(-14, -7, 7.6, 3.6), Vector4(4, -6, 3.9, 3.7), Vector4(13.5, 3, 2.7, 1.6), Vector4(-17, 9, 1.4, 0.8), Vector4(20, -11, 3.5, 2.3), Vector4(-5, -19, 8.5, 3.0),
 		Vector4(10, -20, 9.0, 3.8), Vector4(-24, -17, 7.5, 3.0), Vector4(23, 12, 2.9, 1.9), Vector4(2, 14, 1.0, 0.55), Vector4(-9, 16, 8.5, 1.3), Vector4(27, -22, 8.0, 4.0)]

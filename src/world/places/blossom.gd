@@ -1,8 +1,9 @@
 extends Place
 ## Blossom Walk: a wide boardwalk through pink stippled trees, past pillars of sparks and glass flower towers.
 
-const PINK := Color(1.0, 0.22, 0.48)
-const SALMON := Color(1.0, 0.45, 0.42)
+const PINK := Color(1.0, 0.36, 0.60)
+const SALMON := Color(1.0, 0.60, 0.55)
+const PETAL := Color(1.0, 0.56, 0.74)
 const CYAN := Color(0.25, 0.80, 1.0)
 const LAMP := Color(1.0, 0.80, 0.60)
 const YAW := -0.62
@@ -64,14 +65,14 @@ func build() -> void:
 			continue
 		if rng.randf() < 0.55 and trees < 150:
 			trees += 1
-			world.forest.plant("blossom%d" % (rng.randi() % 3), land.on(p), rng.randf_range(0.8, 1.25), pick([PINK, PINK, Color(0.95, 0.35, 0.62), Color(0.80, 0.22, 0.50)]) * 0.9)
+			world.forest.plant("blossom%d" % (rng.randi() % 3), land.on(p), rng.randf_range(0.8, 1.25), pick([PETAL, PETAL, Color(0.95, 0.62, 0.82), Color(0.90, 0.46, 0.66)]))
 			land.block_disc(p, 0.6)
 			if trees % 3 == 0:
 				lights.lamp(p, 7.0, PINK, 0.9, LightField.BREATHE, 0.32, 9.0)
 			elif trees % 7 == 0:
 				lights.lamp(p, 6.0, CYAN, 0.6, LightField.BREATHE, 0.22, 9.0)
 		elif rng.randf() < 0.25:
-			world.forest.plant("bush%d" % (rng.randi() % 2), land.on(p), rng.randf_range(0.8, 1.6), PINK)
+			world.forest.plant("bush%d" % (rng.randi() % 2), land.on(p), rng.randf_range(0.8, 1.6), PETAL)
 	# little round roofs with lamps, where people eat
 	for q: Vector2 in [Vector2(-24, 8.5), Vector2(17, 10), Vector2(27, 14), Vector2(-7, 11)]:
 		var xz := _along(q.x, q.y)
@@ -119,11 +120,11 @@ func _tower(xz: Vector2, r: float, h: float) -> void:
 		var a := rng.randf_range(-0.7, 0.7) + 1.1 + (2.4 if j % 3 == 0 else 0.0) + t * 0.7
 		var o := Vector3(cos(a), 0, sin(a))
 		k.flower(p + o * r * rng.randf_range(0.80, 0.95) + Vector3(0, 0.6 + t * h * 0.62, 0), o + Vector3(rng.randf_range(-0.4, 0.4), 0.3, rng.randf_range(-0.4, 0.4)), rng.randf_range(0.28, 0.72) * (1.2 - t * 0.5), 6 + j % 3,
-			Color(1.0, 0.28, 0.34).lerp(Color(1.0, 0.52, 0.50), rng.randf()), 1.1 + 0.9 * (1.0 - t))
+			Color(1.0, 0.26, 0.30).lerp(Color(1.0, 0.50, 0.48), rng.randf()), 1.1 + 0.9 * (1.0 - t))
 	for j in 16:
 		var a := TAU * j / 16.0
 		var q := xz + Vector2(cos(a), sin(a)) * r * rng.randf_range(0.95, 1.35)
-		world.forest.plant("bush%d" % (j % 2), land.on(q), rng.randf_range(1.6, 2.6), Color(1.0, 0.35, 0.38))
+		world.forest.plant("bush%d" % (j % 2), land.on(q), rng.randf_range(1.6, 2.6), Color(1.0, 0.64, 0.62))
 	sparks.bulb(p + Vector3(0, 1.4, 0), SALMON, 0.9, 6.0, LightField.BEAT, 0.0)
 	sparks.bulb(p + Vector3(0, h * 0.85, 0), CYAN, 0.35, 5.0, LightField.BREATHE, 0.0)
 	lights.lamp(xz, r * 2.6, SALMON, 3.4, LightField.BREATHE, 1.5, r * 3.2)

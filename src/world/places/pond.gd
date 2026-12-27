@@ -36,7 +36,8 @@ func build() -> void:
 	var water := ShaderMaterial.new()
 	water.shader = preload("res://shaders/water.gdshader")
 	water.render_priority = -105
-	water.set_shader_parameter("deep", Color(0.03, 0.05, 0.16))
+	water.set_shader_parameter("deep", Color(0.05, 0.10, 0.20))
+	water.set_shader_parameter("mirror", 1.1)
 	var sheet := PlaneMesh.new()
 	sheet.size = Vector2(46, 46)
 	var node := MeshInstance3D.new()
@@ -56,19 +57,31 @@ func build() -> void:
 	glass.shader = preload("res://shaders/crystal.gdshader")
 	cube.material_override = glass
 	add_child(cube)
+	var blocks: Array[MeshInstance3D] = [cube]
 	for j in 7:  # offset slabs, so it is not a plain box
 		var slab := cube.duplicate() as MeshInstance3D
 		var s := rng.randf_range(1.0, 2.6)
 		slab.scale = Vector3(s, rng.randf_range(0.5, 1.4), s)
 		slab.position = mid + Vector3([-1, 1, 0, 1, -1, 0, 1][j] * 2.0, 3.2 if j < 5 else -3.2, [-1, -1, 1, 1, 0, 0, 0][j] * 2.0)
 		add_child(slab)
+		blocks.append(slab)
+	# its reflection: the same blocks upside down under the surface, dimmer
+	var under := glass.duplicate() as ShaderMaterial
+	under.shader = under.shader.duplicate()
+	under.shader.code = under.shader.code.replace("cull_disabled;", "cull_disabled, depth_test_disabled;").replace("* through_mist(vp)", "* through_mist(vp) * 0.30")
+	for block in blocks:
+		var twin := block.duplicate() as MeshInstance3D
+		twin.position.y = -0.56 - block.position.y
+		twin.scale.y *= -1.0
+		twin.material_override = under
+		add_child(twin)
 	for j in 5:
-		world.forest.plant("blossom2", mid + Vector3(rng.randf_range(-1.4, 1.4), -2.6 + j * 0.45, rng.randf_range(-1.4, 1.4)), 0.42 + 0.06 * j, LILAC)
+		world.forest.plant("blossom2", mid + Vector3(rng.randf_range(-1.4, 1.4), -2.6 + j * 0.45, rng.randf_range(-1.4, 1.4)), 0.42 + 0.06 * j, Color(3.0, 2.0, 2.9))
 	world.forest.plant("roots", Vector3(center.x, 1.7, center.y), 0.52)
 	sparks.bulb(mid, VIOLET, 0.55, 9.0, LightField.BREATHE, 0.0)
 	sparks.cloud(Sparks.CLOUD, mid, LILAC, 1.4, 2.8, 2.8, 1)
-	lights.lamp(center, 15.0, VIOLET, 1.6, LightField.BREATHE, 1.5, 22.0)
-	lights.lamp(center + Vector2(4, 4), 8.0, BLUE, 1.6, LightField.BREATHE, 0.8, 12.0)
+	lights.lamp(center, 15.0, Color(0.55, 0.60, 1.0), 1.0, LightField.BREATHE, 1.2, 22.0)
+	lights.lamp(center + Vector2(4, 4), 8.0, Color(0.45, 0.72, 1.0), 1.4, LightField.BREATHE, 0.8, 12.0)
 	# lily pads: hundreds of small discs in drifts
 	var pads := kit("solid")
 	for drift in 26:
@@ -81,7 +94,7 @@ func build() -> void:
 			if q.length() > _shore(q.angle()) - 1.0:
 				continue
 			var s := rng.randf_range(0.16, 0.42)
-			pads.disc(Vector3(center.x + q.x, -0.235 + rng.randf() * 0.02, center.y + q.y), s, 0.015, hue * rng.randf_range(0.6, 1.5), 9)
+			pads.disc(Vector3(center.x + q.x, -0.235 + rng.randf() * 0.02, center.y + q.y), s, 0.015, hue * rng.randf_range(0.9, 2.2), 9)
 			if rng.randf() < 0.05:
 				k.flower(Vector3(center.x + q.x, -0.2, center.y + q.y), Vector3.UP, 0.24, 7, LILAC, 1.5, 0.7)
 	# the bank: blossom trees, glowing flowers, stones, ferns
@@ -109,8 +122,8 @@ func build() -> void:
 		var a := TAU * j / 78.0
 		var p := round_point(a, _shore(a) + 0.3)
 		k.block(land.on(p, 0.02), Vector3(rng.randf_range(0.6, 1.4), 0.4, rng.randf_range(0.5, 0.9)), Color(0.10, 0.10, 0.12), rng.randf() * TAU)
-	sparks.cloud(Sparks.SWIMMERS, Vector3(center.x, 0.3, center.y), Color(0.8, 0.85, 1.0), 0.8, 18.0, 3.5, 1)
-	sparks.cloud(Sparks.PETALS, Vector3(center.x, 0, center.y), LILAC, 0.8, 24.0, 9.0, 1)
+	sparks.cloud(Sparks.SWIMMERS, Vector3(center.x, 0.3, center.y), Color(0.8, 0.85, 1.0), 0.35, 18.0, 3.5, 1)
+	sparks.cloud(Sparks.PETALS, Vector3(center.x, 0, center.y), LILAC, 0.35, 24.0, 9.0, 1)
 	# people: most sit with their feet to the water, some stand in twos
 	for j in 78:
 		var a := rng.randf() * TAU

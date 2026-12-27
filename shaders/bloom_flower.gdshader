@@ -25,14 +25,14 @@ vec3 ring_of_petals(vec2 p, float count, float r0, float r1, float wide, float s
 	c = mix(c, vec3(0.75, 0.85, 1.0), smoothstep(0.8, 0.9, fract(h * 7.3)) * 0.8);
 	// threads that follow the outline, broken into dots
 	float level = max(e, abs(u * 2.0 - 0.9) * 0.85);
-	float th = level * 9.0;
+	float th = level * 13.0;
 	float px = clamp(fwidth(th), 0.0, 1.0);
-	float line = mix(smoothstep(0.42, 0.10, abs(fract(th) - 0.5)), 0.4, px);
-	float along = (u * 34.0 + e * 8.0) + world_clock * 0.25 * (h - 0.3);
+	float line = mix(smoothstep(0.30, 0.05, abs(fract(th) - 0.5)), 0.4, px);
+	float along = (u * 62.0 + e * 14.0) + world_clock * 0.25 * (h - 0.3);
 	float px2 = clamp(fwidth(along), 0.0, 1.0);
 	line *= mix(smoothstep(0.5, 0.2, abs(fract(along) - 0.5)), 0.6, px2);
 	float breathe = 0.65 + 0.35 * sin(world_clock * 0.6 + h * 30.0) + pulse * 0.5;
-	return c * (0.10 + 0.95 * line * (0.4 + 0.6 * (1.0 - level)) + 0.35 * exp(-level * 3.5)) * breathe;
+	return c * (0.05 + 1.5 * line * (0.3 + 0.9 * (1.0 - level)) + 0.55 * exp(-level * 3.2)) * breathe;
 }
 
 void fragment() {

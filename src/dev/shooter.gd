@@ -29,6 +29,8 @@ func run(world: Node) -> void:
 		var from := Vector3(f[3], f[4], f[5])
 		RenderingServer.global_shader_parameter_set("hero", Vector4(from.x, from.y, from.z, 0))
 		world.look.clock = float(part[3])
+		world.look.from_above = 1.0 if f[1] > 14.0 else 0.0
+		RenderingServer.global_shader_parameter_set("open_view", Vector4(40, 56, 34, 38) if f[1] > 14.0 else Vector4(2, 6, 0.6, 1.6))
 		world.settle(Vector2(f[3], f[5]))
 		for k in 3:
 			await get_tree().process_frame

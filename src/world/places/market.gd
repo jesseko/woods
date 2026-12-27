@@ -1,8 +1,8 @@
 extends Place
 ## Lantern Market: a stacked machine house over a timber square, awnings, bulbs on wires, stalls, food, talk.
 
-const AMBER := Color(1.0, 0.62, 0.26)
-const BULB := Color(1.0, 0.74, 0.42)
+const AMBER := Color(1.0, 0.56, 0.24)
+const BULB := Color(1.0, 0.66, 0.34)
 const IRON := Color(0.030, 0.040, 0.046)
 const PAINT := Color(0.042, 0.078, 0.092)
 const WOOD := Color(0.085, 0.062, 0.046)
@@ -29,7 +29,7 @@ func p3(x: float, y: float, z: float) -> Vector3:
 
 
 func build() -> void:
-	lights.lamp(center, 44.0, Color(0.35, 0.80, 0.95), 0.16, LightField.STEADY, 0.30, 50.0)
+	lights.lamp(center, 46.0, Color(0.35, 0.80, 0.95), 0.30, LightField.STEADY, 0.55, 52.0)
 	_machine_house()
 	_awnings()
 	_stalls()
@@ -293,12 +293,12 @@ func _wires() -> void:
 		for to: Vector3 in [roof[i % 5], posts[(i + 1) % posts.size()], roof[(i + 2) % 5] if i % 2 else posts[(i + 3) % posts.size()]]:
 			var n := int(posts[i].distance_to(to) / 1.5)
 			for p in k.rope(posts[i], to, posts[i].distance_to(to) * rng.randf_range(0.05, 0.10), 0.014, IRON, maxi(n, 4)):
-				if rng.randf() < 0.72:
+				if rng.randf() < 0.5:
 					sparks.bulb(p - Vector3(0, 0.18, 0), BULB, 1.15, rng.randf_range(0.26, 0.5), LightField.BREATHE if rng.randf() < 0.2 else 0, 0.22)
 
 
 func _strollers() -> void:
-	for j in 90:
+	for j in 230:
 		var q := Vector2(rng.randf_range(-22, 22), rng.randf_range(-21, 23))
 		if land.is_solid(center.x + q.x, center.y + q.y) or absf(q.x - 8.0) < 1.6 or absf(q.y - 10.5) < 1.2:
 			continue
