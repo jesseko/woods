@@ -5,11 +5,14 @@ extends Node3D
 enum { STRANDS, PILLAR, CURTAIN, CLOUD, WHEEL, EMBERS, PETALS, SWIMMERS }
 const POINTS := 1024  ## in one cloud. Ask for more clouds with another seed to make it denser
 
+const FAR := 80.0     ## past this from the middle of a place, a quarter of the points, each brighter and wider
+
 static var _points: ArrayMesh
+static var _few: ArrayMesh
 static var _quad: ArrayMesh
 var dots := PackedFloat32Array()
 var bulbs := PackedFloat32Array()
-var dot_material: ShaderMaterial
+var dot_materials: Array[ShaderMaterial] = []
 
 
 func cloud(kind: int, p: Vector3, colour: Color, power: float, radius: float, height: float, layers := 1) -> void:
@@ -47,21 +50,30 @@ static func squares(count: int) -> ArrayMesh:
 func publish(box: AABB, other := Color(0.15, 0.85, 1.0)) -> void:
 	if not _points:
 		_points = squares(POINTS)
+		_few = squares(POINTS / 4)
 		_quad = squares(1)
 	if dots.size():
-		dot_material = ShaderMaterial.new()
-		dot_material.shader = preload("res://shaders/dots.gdshader")
-		dot_material.set_shader_parameter("other_colour", other.srgb_to_linear())
-		_node(_points, dots, dot_material, box)
+		for far: bool in [false, true]:
+			var m := ShaderMaterial.new()
+			m.shader = preload("res://shaders/dots.gdshader")
+			m.set_shader_parameter("other_colour", other.srgb_to_linear())
+			m.set_shader_parameter("stands_for", 4.0 if far else 1.0)
+			dot_materials.append(m)
+			var node := _node(_few if far else _points, dots, m, box)
+			if far:
+				node.visibility_range_begin = FAR
+			else:
+				node.visibility_range_end = FAR
 	if bulbs.size():
 		var m := ShaderMaterial.new()
 		m.shader = preload("res://shaders/halo.gdshader")
 		_node(_quad, bulbs, m, box)
 
 
-func _node(shape: Mesh, buffer: PackedFloat32Array, material: Material, box: AABB) -> void:
+func _node(shape: Mesh, buffer: PackedFloat32Array, material: Material, box: AABB) -> MultiMeshInstance3D:
 	var node := MultiMeshInstance3D.new()
 	node.multimesh = People.multi(shape, buffer)
 	node.material_override = material
 	node.custom_aabb = box
 	add_child(node)
+	return node

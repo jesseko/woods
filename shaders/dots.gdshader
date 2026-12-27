@@ -6,6 +6,7 @@ render_mode unshaded, blend_add, depth_draw_never, fog_disabled, cull_disabled;
 #include "world.gdshaderinc"
 uniform float size_gain = 1.0;
 uniform float bright = 1.0;
+uniform float stands_for = 1.0;   // far away one point does the work of several
 uniform vec3 other_colour = vec3(0.15, 0.85, 1.0);
 varying flat vec3 tint;
 varying flat float soft;
@@ -102,9 +103,9 @@ void vertex() {
 	vec3 view = (VIEW_MATRIX * vec4(world, 1.0)).xyz;
 	// never smaller than a pixel or so: shrink the brightness and not the point
 	float px = -view.z / (abs(PROJECTION_MATRIX[1][1]) * VIEWPORT_SIZE.y * 0.5);
-	float want = size * size_gain;
+	float want = size * size_gain * sqrt(stands_for);
 	float real = max(want, px * 0.85);
-	b *= clamp(want / real, 0.12, 1.0);
+	b *= clamp(want / real, 0.12, 1.0) * (stands_for > 1.5 ? 1.5 : 1.0);
 	view.xy += (UV * 2.0 - 1.0) * real * 1.6 * vec2(1.0, tall);
 	VERTEX = view;
 	POSITION = PROJECTION_MATRIX * vec4(view, 1.0);

@@ -51,8 +51,7 @@ func finish() -> void:
 			add_child(kits[key].node(world.materials.get(key, world.materials.solid)))
 	var r := radius * 1.7
 	sparks.publish(AABB(Vector3(center.x - r, -30, center.y - r), Vector3(r * 2, 75, r * 2)), other_colour())
-	if sparks.dot_material:
-		world.look.dots.append(sparks.dot_material)
+	world.look.dots.append_array(sparks.dot_materials)
 
 
 func other_colour() -> Color:
